@@ -1,0 +1,303 @@
+{
+  "project_name": "Kisan Bol (किसान बोल / शेतकरी बोल)",
+  "app_type": "mobile_web_app",
+  "archetype": "ORGANIC & EARTHY (Trust, Growth, High Utility Agricultural Companion)",
+  "design_philosophy": {
+    "core_principles": [
+      "Fusion over Imitation: Blend warm Maharashtrian agricultural aesthetics with modern tactile UI components.",
+      "Emotion First: Evoke deep trust, pride in farming, and calm clarity rather than cold administrative compliance.",
+      "Readability & Accessibility First: High contrast, large text (minimum 16px body, 20px+ labels), large touch targets (min 48px height) for outdoor field usage under sunlight.",
+      "Tactile Warmth over Generic AI Gloss: Avoid vibrant neon gradients, cyber blues, or abstract corporate graphics. Use natural soil, leaf, and terracotta tones with soft shadows.",
+      "Trilingual Native Hierarchy: English, Hindi (हिंदी), and Marathi (मराठी) are treated as first-class citizens with full Devanagari typography support."
+    ]
+  },
+  "typography": {
+    "font_families": {
+      "display_heading": "'Rozha One', 'Noto Serif Devanagari', serif",
+      "body_primary": "'Mukta', 'Plus Jakarta Sans', sans-serif",
+      "devanagari_accent": "'Rozha One', 'Mukta', sans-serif",
+      "monospace": "'JetBrains Mono', monospace"
+    },
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap",
+    "scale": {
+      "hero_title": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight",
+      "section_heading": "text-2xl sm:text-3xl font-bold leading-snug",
+      "card_title": "text-xl sm:text-2xl font-semibold",
+      "body_large": "text-lg sm:text-xl font-medium leading-relaxed",
+      "body": "text-base sm:text-lg leading-normal",
+      "caption": "text-sm sm:text-base font-medium tracking-wide"
+    },
+    "devanagari_rules": "Always apply higher line-height (leading-relaxed or leading-loose) for Devanagari text (Hindi & Marathi) to prevent visual clipping of top matras and bottom diacritics."
+  },
+  "color_palette": {
+    "background_main": "#FDFBF7",
+    "background_card": "#F5F0E6",
+    "background_card_hover": "#EFE8DA",
+    "surface_elevated": "#FFFFFF",
+    "primary_dark": "#1B3B2B",
+    "primary_leaf": "#2D5A40",
+    "primary_sage": "#48735B",
+    "accent_terracotta": "#C85A32",
+    "accent_ochre": "#D9822B",
+    "accent_soft_yellow": "#F2C94C",
+    "text_primary": "#1A241E",
+    "text_secondary": "#4A5850",
+    "text_muted": "#708277",
+    "border_subtle": "#E0D7C6",
+    "border_accent": "#2D5A40",
+    "status_success": "#276749",
+    "status_warning": "#DD6B20",
+    "status_info": "#2B6CB0",
+    "forbidden_colors": [
+      "#7351B7",
+      "#1B93A4",
+      "pure #000000",
+      "vibrant neon purple",
+      "tech cyan gradient"
+    ]
+  },
+  "layout_and_spacing": {
+    "container_max_width": "max-w-md mx-auto sm:max-w-xl md:max-w-2xl lg:max-w-4xl",
+    "mobile_padding": "px-4 py-6 sm:px-6 sm:py-8",
+    "min_touch_target": "min-h-[52px] min-w-[52px] py-3.5 px-5",
+    "border_radius": "rounded-2xl sm:rounded-3xl",
+    "card_padding": "p-5 sm:p-7",
+    "grid_gap": "gap-4 sm:gap-6"
+  },
+  "screens_and_feature_specifications": {
+    "landing": {
+      "brand": "Kisan Bol (किसान बोल / शेतकरी बोल)",
+      "taglines": [
+        "When the farmer speaks, the farmer grows.",
+        "किसान बोलेगा, तो किसान बढ़ेगा।",
+        "शेतकरी बोलेल, तर शेतकरी प्रगती करेल।"
+      ],
+      "cta_button": {
+        "behavior": "Rotating text in 3 languages every ~1000ms ('Get Started' -> 'शुरू करें' -> 'शुरू करा'). Respect prefers-reduced-motion media query by slowing or stopping rotation.",
+        "data_testid": "landing-get-started-button"
+      },
+      "hero_visual": "Warm agricultural backdrop with subtle wheat/crop motif and high-contrast glassmorphic badge for Nashik farmers."
+    },
+    "language_selection": {
+      "title": "Select Language / भाषा चुनें / भाषा निवडा",
+      "options": [
+        {
+          "id": "mr",
+          "label": "मराठी",
+          "subtext": "Nashik & Maharashtra Farmers",
+          "badge": "प्राधान्य"
+        },
+        {
+          "id": "hi",
+          "label": "हिंदी",
+          "subtext": "उत्तरी एवं मध्य भारत",
+          "badge": "लोकप्रिय"
+        },
+        {
+          "id": "en",
+          "label": "English",
+          "subtext": "Standard Voice & Text",
+          "badge": "Supported"
+        }
+      ],
+      "card_style": "Large touchable cards with terracotta highlight on selection and prominent radio checkmark.",
+      "data_testid": "language-select-card-"
+    },
+    "conversational_onboarding": {
+      "assistant_bubble": "Greeting in chosen language with friendly Sarvam TTS listen button.",
+      "large_text_input": "Expansive text area with mic/dictation icon button.",
+      "mic_behavior": "When clicked, focuses input area and displays a warm micro-toast/dialog: 'Voice typing active! Please use Wispr Flow or your phone's keyboard microphone to speak.'",
+      "extraction_cards": "Real-time structured confirm cards for extracted farm details (Location, Land size, Crops, Irrigation, Sowing date, Budget).",
+      "data_testid": "chat-input-textarea"
+    },
+    "coming_soon_screen": {
+      "condition": "Triggered when user enters a location outside Nashik district (e.g., Pune, Nagpur, Delhi).",
+      "content": "Polished notice: 'Kisan Bol is currently tailored exclusively for Nashik District soil & climate. Expanding to your region soon!' with option to switch location back to Nashik.",
+      "data_testid": "outside-nashik-coming-soon-banner"
+    },
+    "farm_details_form": {
+      "fields": [
+        {
+          "id": "district",
+          "label": "District / जिल्हा",
+          "default": "Nashik (नाशिक)"
+        },
+        {
+          "id": "taluka",
+          "label": "Taluka / तालुका",
+          "options": [
+            "Niphad",
+            "Sinnar",
+            "Dindori",
+            "Chandwad",
+            "Malegaon",
+            "Igatpuri",
+            "Yeola",
+            "Kalwan",
+            "Baglan",
+            "Deola",
+            "Trimbakeshwar",
+            "Nashik",
+            "Peth",
+            "Surgana",
+            "Nandgaon"
+          ]
+        },
+        {
+          "id": "land_area",
+          "label": "Land Area / जमीन क्षेत्र",
+          "units": [
+            "Acres (एकड)",
+            "Guntha (गुंठा)",
+            "Hectare (हेक्टर)"
+          ]
+        },
+        {
+          "id": "crop",
+          "label": "Current/Intended Crops",
+          "examples": [
+            "Grapes (द्राक्षे)",
+            "Onion (कांदा)",
+            "Tomato (टोमॅटो)",
+            "Jowar (ज्वारी)",
+            "Bajra (बाजरी)",
+            "Soybean (सोयाबीन)",
+            "Maize (मका)",
+            "Cotton (कापूस)"
+          ]
+        },
+        {
+          "id": "irrigation",
+          "label": "Irrigation Type / सिंचन प्रकार",
+          "options": [
+            "Drip Irrigation (ठिबक)",
+            "Canal/Well (कालवा/विहीर)",
+            "Rainfed (पावसावर आधारित)",
+            "Sprinkler (तुषार)"
+          ]
+        },
+        {
+          "id": "sowing_period",
+          "label": "Sowing Period / पेरणीचा काळ"
+        },
+        {
+          "id": "budget",
+          "label": "Estimated Budget (₹)",
+          "validation_clarifications": "Inline helpful hints like: 'Average investment for 2 acres Jowar in Niphad is ~₹15,000–₹22,000'"
+        }
+      ]
+    },
+    "crop_recommendations": {
+      "demo_banner": "Labelled DEMO — AI Soil & Season Match for Nashik",
+      "cards": [
+        {
+          "crop": "Jowar (ज्वारी)",
+          "tag": "High Yield / Low Water",
+          "suitability": "96% Soil Match",
+          "estimated_return": "₹42,000 / acre",
+          "water_need": "Low"
+        },
+        {
+          "crop": "Bajra (बाजरी)",
+          "tag": "Drought Tolerant",
+          "suitability": "92% Soil Match",
+          "estimated_return": "₹38,000 / acre",
+          "water_need": "Low"
+        },
+        {
+          "crop": "Soybean (सोयाबीन)",
+          "tag": "High Market Demand",
+          "suitability": "89% Soil Match",
+          "estimated_return": "₹55,000 / acre",
+          "water_need": "Medium"
+        },
+        {
+          "crop": "Maize (मका)",
+          "tag": "Quick Harvest",
+          "suitability": "87% Soil Match",
+          "estimated_return": "₹48,000 / acre",
+          "water_need": "Medium"
+        },
+        {
+          "crop": "Cotton (कापूस)",
+          "tag": "Cash Crop",
+          "suitability": "84% Soil Match",
+          "estimated_return": "₹65,000 / acre",
+          "water_need": "High"
+        }
+      ]
+    },
+    "dashboard": {
+      "greeting": "Personalized welcome (e.g. 'नमस्कार, रमेशजी (Ramsh-ji)!')",
+      "selected_crop_banner": "Displays active crop with 'Change Crop' modal trigger.",
+      "my_farm_diary": {
+        "emphasis": "STRONGEST VISUAL EMPHASIS — Prominent green card with quick-add voice/text note, past logs timeline, pest observations, and irrigation records.",
+        "data_testid": "my-farm-diary-section"
+      },
+      "progress_tracker": {
+        "elements": [
+          "Current Stage (e.g., Vegetative Growth / शाकीय वाढ)",
+          "Completion Percentage (e.g., 45%)",
+          "Completed Milestones",
+          "Upcoming Tasks",
+          "Prominent 'What should I do next?' AI guidance button"
+        ],
+        "data_testid": "progress-tracker-what-next-button"
+      },
+      "technology_and_schemes": {
+        "tabs": [
+          "Government Schemes (शासकीय योजना)",
+          "Agri Technology (कृषी तंत्रज्ञान)"
+        ],
+        "scheme_actions": "Interactive 'I'm Interested' button that launches quick scheme application request flow.",
+        "scheme_tracker": "Visual status pipeline (Applied -> Under Review -> Verification -> Sanctioned) with natural-language progress updates and confirmation cards."
+      }
+    },
+    "tts_listen_button": {
+      "description": "Sarvam TTS Listen (Speaker icon) button adjacent to every assistant prompt or message bubble.",
+      "visual": "Pill-shaped or circular green button with audio wave animation when active.",
+      "data_testid": "tts-listen-button"
+    },
+    "settings": {
+      "features": [
+        "Language switcher (English / Hindi / Marathi)",
+        "Farm Profile editor (Taluka, Land area, Irrigation)",
+        "Voice Assistant Preference & Sarvam TTS audio rate settings"
+      ]
+    }
+  },
+  "media_assets": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1762884110133-926e4195d3b9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBmYXJtZXIlMjBncmVlbiUyMGZpZWxkJTIwaGFydmVzdHxlbnwwfHx8fDE3OTQ1NTM2NTR8MA&ixlib=rb-4.1.0&q=85",
+        "category": "hero_background",
+        "description": "Farmer with oxen in green Nashik farm field"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1767880408267-e9f64de1fe7a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBmYXJtZXIlMjBncmVlbiUyMGZpZWxkJTIwaGFydmVzdHxlbnwwfHx8fDE3OTQ1NTM2NTR8MA&ixlib=rb-4.1.0&q=85",
+        "category": "dashboard_header",
+        "description": "Lush green agricultural fields with natural sunlight"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzZ8MHwxfHNlYXJjaHwxfHxhZ3JpY3VsdHVyZSUyMGNyb3BzJTIwZmFybWluZyUyMEluZGlhfGVufDB8fHx8MTc5NDU1MzY1NHww&ixlib=rb-4.1.0&q=85",
+        "category": "crop_recommendations",
+        "description": "Farmer working in agricultural crops harvest"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1630825214796-20f89ffd13fa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxncmVlbiUyMHRyZWUlMjBuZWFyJTIwYm9keSUyMG9mJTIwd2F0ZXJ8ZW58MHx8fDE3OTQ1NTM2NTR8MA&ixlib=rb-4.1.0&q=85",
+        "category": "nashik_landscape",
+        "description": "Scenic green hills and water basin in Nashik district"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Ensure ALL interactive elements (buttons, inputs, cards, audio play, tabs) contain `data-testid` attributes following standard kebab-case conventions.",
+    "Import Google Fonts for 'Rozha One', 'Mukta', and 'Noto Serif Devanagari' in `index.html` or `index.css`.",
+    "Implement the landing page rotating CTA interval (~1000ms) with proper clean-up and `prefers-reduced-motion` check.",
+    "Make sure the Mic icon in the chat onboarding does NOT attempt mock Web Speech API errors; instead, focus the input text area and trigger a clear notification explaining Wispr Flow / mobile voice typing usage.",
+    "Style 'My Farm Diary' with the strongest visual presence on the Dashboard using a prominent rich green container with fast action logging.",
+    "Provide clear DEMO badges for crop recommendations (Jowar, Bajra, Soybean, Maize, Cotton).",
+    "Support full state switching for Language, District validation (Nashik vs Outside Nashik Coming Soon), Selected Crops, Scheme Interest, and Scheme Application Status Pipeline.",
+    "Include Sarvam TTS Listen audio buttons next to assistant responses with simulated wave/playing state and sonner notifications."
+  ]
+}

@@ -1,55 +1,44 @@
-import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
+import { AppProvider, STEP_ROUTES, useApp } from "@/context/AppContext";
+import Landing from "@/pages/Landing";
+import LanguageSelect from "@/pages/LanguageSelect";
+import Phone from "@/pages/Phone";
+import AboutYou from "@/pages/AboutYou";
+import FarmDetails from "@/pages/FarmDetails";
+import Crops from "@/pages/Crops";
+import Dashboard from "@/pages/Dashboard";
+import ComingSoon from "@/pages/ComingSoon";
+import { Loader } from "@/components/Loader";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+function Guard({ allow, children }) {
+  const { ready, farmer, content } = useApp();
+  if (!ready || !content) return <Loader />;
+  if (!farmer) return <Navigate to="/language" replace />;
+  if (!allow.includes(farmer.step)) return <Navigate to={STEP_ROUTES[farmer.step] || "/"} replace />;
+  return children;
+}
 
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <AppProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/language" element={<LanguageSelect />} />
+            <Route path="/phone" element={<Phone />} />
+            <Route path="/about-you" element={<Guard allow={["intro"]}><AboutYou /></Guard>} />
+            <Route path="/farm" element={<Guard allow={["farm"]}><FarmDetails /></Guard>} />
+            <Route path="/crops" element={<Guard allow={["crop", "dashboard"]}><Crops /></Guard>} />
+            <Route path="/dashboard" element={<Guard allow={["dashboard"]}><Dashboard /></Guard>} />
+            <Route path="/coming-soon" element={<Guard allow={["outside"]}><ComingSoon /></Guard>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+        <Toaster position="top-center" richColors toastOptions={{ style: { fontFamily: "Mukta", fontSize: 16 } }} />
+      </AppProvider>
     </div>
   );
 }

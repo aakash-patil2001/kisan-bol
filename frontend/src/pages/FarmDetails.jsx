@@ -7,6 +7,7 @@ import { Composer } from "@/components/Composer";
 import { FarmSummary } from "@/components/FarmSummary";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
+import { toast } from "sonner";
 import { inr, pick } from "@/lib/i18n";
 
 export const STEPS = ["land", "crops", "irrigation", "sowing", "budget", "other"];
@@ -22,7 +23,10 @@ export const useFormat = () => {
     if (step === "land") return `${v.value} ${t(v.unit)}`;
     if (step === "crops") return v.crops?.length ? v.crops.map((c) => (content.crops[c] ? pick(content.crops[c].name, lang) : c[0].toUpperCase() + c.slice(1))).join(", ") : v.raw;
     if (step === "irrigation") return v.types?.length ? v.types.map((x) => t(`irr_${x}`)).join(", ") : v.raw;
-    if (step === "sowing") return v.season ? `${v.raw} · ${t(`season_${v.season}`)}` : v.raw;
+    if (step === "sowing") {
+      const s = v.season ? t(`season_${v.season}`) : "";
+      return s && !v.raw.toLowerCase().includes(s.toLowerCase()) ? `${v.raw} · ${s}` : v.raw;
+    }
     if (step === "budget") return `₹${inr(v)}`;
     return v || t("noneSaid");
   };
@@ -114,6 +118,9 @@ export default function FarmDetails() {
       }
       if (r.issue) say(`issue_${step}_none`, { raw: r.raw });
       return got(step, step === "crops" ? { crops: r.crops, raw: r.raw } : { types: r.types, raw: r.raw });
+    } catch {
+      toast.error(t("somethingWrong"));
+      return false;
     } finally {
       setBusy(false);
     }

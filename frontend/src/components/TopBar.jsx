@@ -51,8 +51,8 @@ const Settings = () => {
             </div>
             <button
               onClick={() => {
-                setFarmer(null);
                 nav("/");
+                setTimeout(() => setFarmer(null), 0);
               }}
               data-testid="settings-switch-farmer-button"
               className="kb-press mt-4 flex items-center gap-2 rounded-full border border-[#E0D7C6] bg-white px-4 py-3 font-semibold text-[var(--kb-terracotta)]"

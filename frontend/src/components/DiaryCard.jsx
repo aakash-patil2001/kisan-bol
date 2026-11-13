@@ -4,6 +4,7 @@ import { Composer } from "@/components/Composer";
 import { ListenButton } from "@/components/ListenButton";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
+import { toast } from "sonner";
 import { pick } from "@/lib/i18n";
 
 const LOCALE = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
@@ -56,7 +57,7 @@ const EntryRow = ({ e }) => {
       <p className="text-lg leading-relaxed text-[#1A241E]">{e.text}</p>
       <p className="mt-1 flex flex-wrap gap-2 text-sm">
         <span className="rounded-full bg-[#E3EFE6] px-2.5 py-0.5 font-semibold text-[var(--kb-forest)]">{l.activity}</span>
-        <span className="rounded-full bg-[var(--kb-sand)] px-2.5 py-0.5 text-[#4A5850]">{l.stage}</span>
+        {l.stage !== l.activity && <span className="rounded-full bg-[var(--kb-sand)] px-2.5 py-0.5 text-[#4A5850]">{l.stage}</span>}
       </p>
     </li>
   );
@@ -74,6 +75,9 @@ export const DiaryCard = ({ entries, onAdded }) => {
       const { data } = await api.post(`/farmers/${farmer.id}/diary`, { text, date });
       setLast(data);
       onAdded();
+    } catch {
+      toast.error(t("somethingWrong"));
+      return false;
     } finally {
       setBusy(false);
     }

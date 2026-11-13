@@ -5,6 +5,7 @@ import re
 import uuid
 from contextlib import suppress
 from datetime import datetime, timezone, date
+from datetime import date as DateType
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -89,7 +90,7 @@ class LocationIn(BaseModel):
 
 class DiaryIn(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
-    date: Optional[date] = None
+    date: Optional[DateType] = None
 
 
 class SchemeIn(BaseModel):
@@ -218,6 +219,8 @@ async def list_diary(fid: str):
 async def add_diary(fid: str, body: DiaryIn):
     farmer = await get_active_farmer(fid)
     crop = farmer.get("selected_crop")
+    if body.date and body.date > datetime.now(timezone.utc).date():
+        raise HTTPException(422, "future_date")
     cls = nlp.classify_activity(body.text)
     entry = {"id": str(uuid.uuid4()), "farmer_id": fid, "text": body.text.strip(), "activity": cls["activity"],
              "stage": cls["stage"], "crop": crop, "date": (body.date or datetime.now(timezone.utc).date()).isoformat(),
@@ -269,6 +272,8 @@ async def add_track(fid: str, body: SchemeIn):
 @api.post("/farmers/{fid}/schemes/{tid}/interpret")
 async def interpret_track(fid: str, tid: str, body: TextIn):
     await get_active_farmer(fid)
+    if not await db.scheme_tracks.find_one({"id": tid, "farmer_id": fid}, {"_id": 1}):
+        raise HTTPException(404, "track_not_found")
     return {"suggested_status": nlp.interpret_scheme_update(body.text), "demo": True}
 
 

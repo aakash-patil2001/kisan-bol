@@ -6,6 +6,7 @@ import { AssistantBubble, Chip, UserBubble } from "@/components/Bubbles";
 import { Composer } from "@/components/Composer";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
+import { toast } from "sonner";
 
 const nextPhase = (d) => {
   if (!d.name) return "name";
@@ -88,7 +89,9 @@ export default function AboutYou() {
         advance(d);
       } else if (phase === "name" || phase === "village") {
         const { data: r } = await api.post("/parse/field", { field: phase, text });
-        advance({ ...data, [phase]: r.value });
+        const d = { ...data, [phase]: r.value };
+        if (r.location?.status === "supported" && r.location.taluka && !d.taluka) d.taluka = r.location.taluka;
+        advance(d);
       } else if (phase === "location") {
         const { data: r } = await api.post("/parse/field", { field: "location", text });
         const d = { ...data, location_status: r.status };
@@ -96,6 +99,8 @@ export default function AboutYou() {
         if (r.status === "supported" && !d.village && r.town) d.village = r.town;
         advance(d, "followLocationAgain");
       }
+    } catch {
+      toast.error(t("somethingWrong"));
     } finally {
       setBusy(false);
     }

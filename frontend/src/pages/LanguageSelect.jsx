@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
@@ -13,7 +14,7 @@ const OPTIONS = [
 export default function LanguageSelect() {
   const { lang, setLang, t } = useApp();
   const nav = useNavigate();
-  const chosen = localStorage.getItem("kb_lang") ? lang : null;
+  const [chosen, setChosen] = useState(localStorage.getItem("kb_lang") ? lang : null);
   return (
     <main className="min-h-screen bg-[var(--kb-cream)]" data-testid="language-page">
       <div className="mx-auto max-w-xl px-5 pb-12">
@@ -37,7 +38,10 @@ export default function LanguageSelect() {
                 key={o.id}
                 role="radio"
                 aria-checked={active}
-                onClick={() => setLang(o.id)}
+                onClick={() => {
+                  setChosen(o.id);
+                  setLang(o.id);
+                }}
                 data-testid={`language-select-card-${o.id}`}
                 className={`kb-press flex items-center justify-between rounded-3xl border-2 px-6 py-6 text-left ${
                   active ? "border-[var(--kb-terracotta)] bg-white shadow-[0_10px_30px_-15px_rgba(200,90,50,0.6)]" : "border-[#E0D7C6] bg-white/70 hover:border-[var(--kb-sage)]"

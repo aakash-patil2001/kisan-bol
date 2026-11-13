@@ -1,0 +1,51 @@
+{
+  "summary": "First full E2E test of Kisan Bol (backend pytest with 21 tests + Playwright UI in EN/HI/MR on desktop and 390px mobile). Found and FIXED one critical backend bug: diary POST returned 422 for every UI submission (Pydantic field-name shadowing). Found 1 HIGH frontend bug (choosing English first on a fresh device leaves Continue disabled) and 2 parser false-positive bugs. Everything else in the review request works: landing CTA rotation, phone validation/resume, intro follow-ups, taluka chips, outside-Nashik gating + redirects, farm chat clarifications, 5 demo crop cards, diary->progress->what-next, change crop, schemes/tech tabs, tracker NL update with confirmation, status select, settings language switch (Marathi), dictation hint, Sarvam TTS (plays/Stop), mobile ordering.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/farmers/{fid}/diary", "issue": "FIXED BY TESTER: every request that included a date (the UI always sends one) returned 422 'Input should be None'. In DiaryIn, `date: Optional[date] = None` made the field name hide the imported `date` type, so Pydantic read the type as Optional[None]. Fixed by importing `date as DateType` and using Optional[DateType]. A regression test was added.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "kisan/nlp.py _match_any (diary classify)", "issue": "Devanagari words are matched as plain substrings. 'हल' (plough) is found inside 'पहले', so 'आज पहले खेत में पानी दिया' is classified as land_preparation instead of irrigation. Other short words like 'बीज' and 'वाट' have the same risk."},
+      {"endpoint": "kisan/nlp.py CROP_WORDS / _match_any", "issue": "Latin words are only checked for a left word boundary. The sugarcane alias 'us' matches 'use' and 'usually', so 'I use onion' gives ['onion','sugarcane']. Month aliases 'mar' and 'may' have the same problem ('market', 'maybe'). Add a right boundary (\\b) as well."},
+      {"endpoint": "POST /api/farmers/{fid}/schemes/{tid}/interpret", "issue": "Does not check that the tid exists or belongs to this farmer (it always returns a suggestion)."},
+      {"endpoint": "POST /api/farmers/{fid}/diary", "issue": "The backend accepts future dates; only the UI's max attribute stops them."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "LanguageSelect", "issue": "On a fresh device (no kb_lang in localStorage), tapping English leaves Continue disabled. lang already defaults to 'en', so setLangState('en') causes no re-render, and `chosen` (read from localStorage during render) never updates. Hindi and Marathi work. Fix: keep a separate `chosen` state in the component, or force a state change in setLang.", "selector": "[data-testid='language-select-card-en'] / [data-testid='language-continue-button']", "priority": "HIGH"},
+      {"component": "TopBar Switch farmer", "issue": "From a guarded page (e.g. /about-you) it ends on /language, not on the landing page as the spec says. setFarmer(null) makes the Guard redirect to /language before nav('/') takes effect.", "selector": "[data-testid='settings-switch-farmer-button']", "priority": "LOW"},
+      {"component": "AboutYou confirm card", "issue": "For the intro 'village near Nashik' + village answer 'Ozar', taluka is left empty even though Ozar is a known Niphad town (the village follow-up uses parse/field village, which does not resolve the taluka).", "selector": "[data-testid='confirm-taluka-input']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Chat submits (AboutYou, FarmDetails, DiaryCard, SchemeTracker)", "issue": "The try/finally blocks have no catch. Any API error becomes an unhandled promise rejection (the Emergent error overlay appeared during the diary 422) and the user sees no toast or error message.", "affected_selectors": ["diary-submit-button", "intro-submit-button", "farm-submit-button", "tracker-*-submit-button"]}
+    ],
+    "design_issues": [
+      {"screen": "Dashboard diary", "issues": ["Uses the browser's native <input type=date> instead of a shadcn Calendar/Popover", "Activity and stage chips show the same text twice (e.g. 'Field preparation | Field preparation')"]},
+      {"screen": "Scheme tracker", "issues": ["Native <select> for status instead of the shadcn Select", "The single-row composer cuts off the placeholder on 390px mobile"]},
+      {"screen": "Farm chat", "issues": ["Sowing confirmation repeats the season: 'June, kharif · Kharif'"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_kisan_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix LanguageSelect so that choosing English on a fresh device enables Continue (HIGH)",
+    "Add catch blocks with toast/error messages to the chat/diary/tracker submit handlers",
+    "Tighten nlp._match_any: word boundaries on both sides for Latin words; avoid short Devanagari substrings like 'हल' (use token matching)",
+    "Resolve taluka from known town names when the village is answered in the follow-up",
+    "Make Switch farmer land on '/' (navigate first, or let Landing handle a null farmer)",
+    "Optional: replace the native date input and select with shadcn Calendar/Select; check that tid exists in the interpret endpoint; reject future diary dates in the backend"
+  ],
+  "critical_code_review_comments": [
+    "server.py DiaryIn: a field name that shadows its type (date: Optional[date]) is a known Pydantic trap. Fixed, but avoid this pattern elsewhere.",
+    "FarmerUpdate allows step='dashboard' without a selected_crop being set",
+    "interpret_track ignores tid (no existence or ownership check)"
+  ],
+  "updated_files": ["/app/backend/server.py (DiaryIn date type fix)", "/app/backend/tests/test_kisan_api.py"],
+  "success_rate": {"backend": "90% (19/21 passed after the fix; the 2 failures are NLP false positives)", "frontend": "92% (all requested flows work; 1 HIGH bug: English-first language select)"},
+  "seed_data_creation": "Test farmers 9000000011/12/13 (UI) and 9000000091/92/93 (pytest) were created; all were deleted along with their diary_entries and scheme_tracks. No seed data was changed.",
+  "tts_calls_used": "3 Sarvam calls (1 pytest hi, 1 UI hi, 1 UI en); all returned generated:true and the UI showed Stop while playing",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: pytest /app/backend/tests/test_kisan_api.py -n0 -k 'not tts' to save Sarvam credits. Only 5 crops exist (jowar, bajra, soybean, maize, cotton); onion is not selectable. Status select sets a suggestion that needs tracker-confirm to apply (by design). Until the language bug is fixed, the UI workaround is to click the hi card, then the en card. Changing crop resets progress to 0% (progress is filtered by crop) while old diary entries stay listed, as specified.",
+  "rca of the issue": "Diary 422: Pydantic resolves the annotation `Optional[date]` inside the class body after `date = None` is defined as the field default, so the type becomes NoneType. Reproduce: POST /api/farmers/{id}/diary {text, date:'2026-11-13'} -> 422 none_required. Mitigation: alias the import (DateType). Language bug: AppContext lang defaults to 'en'; LanguageSelect derives `chosen` from localStorage during render; setLang('en') writes localStorage but setState with the same value does not re-render."
+}

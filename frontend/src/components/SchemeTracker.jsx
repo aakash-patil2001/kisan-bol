@@ -37,6 +37,9 @@ const TrackCard = ({ track, onUpdated }) => {
       const { data } = await api.post(`/farmers/${farmer.id}/schemes/${track.id}/interpret`, { text });
       setNoMatch(!data.suggested_status);
       setSuggest(data.suggested_status ? { status: data.suggested_status, note: text } : null);
+    } catch {
+      toast.error(t("somethingWrong"));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -50,6 +53,8 @@ const TrackCard = ({ track, onUpdated }) => {
       setSuggest(null);
       setNoMatch(false);
       onUpdated();
+    } catch {
+      toast.error(t("somethingWrong"));
     } finally {
       setBusy(false);
     }
@@ -70,7 +75,7 @@ const TrackCard = ({ track, onUpdated }) => {
         <div><p className="font-semibold">{t("deadline")}</p><p className="text-[#4A5850]">{scheme?.deadline || t("deadlineNA")}</p></div>
       </div>
       <div className="mt-4">
-        <Composer onSubmit={interpret} busy={busy} testid={`tracker-${track.scheme_id}`} placeholder={t("updatePh")} rows={1} />
+        <Composer onSubmit={interpret} busy={busy} testid={`tracker-${track.scheme_id}`} placeholder={t("updatePh")} rows={2} />
       </div>
       {suggest && (
         <div className="mt-3 rounded-2xl bg-[var(--kb-cream)] border border-[var(--kb-ochre)]/40 p-4 kb-rise" data-testid={`tracker-suggestion-${track.scheme_id}`}>

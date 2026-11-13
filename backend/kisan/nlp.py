@@ -167,9 +167,9 @@ CROP_WORDS = {
 def _match_any(t: str, words: list[str]) -> bool:
     for w in words:
         if re.search(f"[{_DEV}]", w):
-            if w in t:
+            if re.search(f"(?<![{_DEV}]){re.escape(w)}", t):
                 return True
-        elif re.search(rf"(?<![a-z]){re.escape(w)}", t):
+        elif re.search(rf"(?<![a-z]){re.escape(w)}" + (r"(?![a-z])" if len(w) <= 4 else ""), t):
             return True
     return False
 
@@ -191,7 +191,7 @@ IRRIGATION_WORDS = {
     "canal": ["canal", "kalva", "नहर", "कालवा", "कॅनॉल"],
     "farm_pond": ["farm pond", "shettale", "तालाब", "शेततळे", "शेततळं"],
     "river": ["river", "nadi", "नदी"],
-    "rainfed": ["rainfed", "rain", "no irrigation", "barish", "बारिश", "पाऊस", "पावसावर", "कोरडवाहू", "वर्षा"],
+    "rainfed": ["rainfed", "rain", "rains", "rainwater", "no irrigation", "barish", "बारिश", "पाऊस", "पावसावर", "कोरडवाहू", "वर्षा"],
 }
 
 
@@ -239,16 +239,16 @@ def parse_sowing(text: str) -> dict:
 
 
 ACTIVITIES = {
-    "land_preparation": ["plough", "plow", "tilling", "tilled", "harrow", "field preparation", "nangar", "jutai",
+    "land_preparation": ["plough", "plow", "plowed", "tilling", "tilled", "harrow", "field preparation", "nangar", "jutai",
                           "जुताई", "हल", "नांगर", "नांगरणी", "मशागत", "वखरणी", "कुळव", "खेत तैयार"],
-    "sowing": ["sow", "sowing", "sowed", "sown", "seed", "planted", "planting", "buvai", "perni", "बुवाई",
+    "sowing": ["sow", "sowing", "sowed", "sown", "seed", "seeds", "planted", "planting", "buvai", "perni", "बुवाई",
                "बोवाई", "बुआई", "बीज", "पेरणी", "पेरले", "पेरली", "लागवड", "बोया"],
     "harvest": ["harvest", "cutting", "katai", "kaapni", "कटाई", "काढणी", "कापणी", "वेचणी", "तोड़ाई"],
-    "pest_disease": ["insect", "pest", "worm", "disease", "spray", "keede", "kide", "कीड़", "कीडे", "कीट", "इल्ली",
+    "pest_disease": ["insect", "pest", "pests", "worm", "worms", "disease", "spray", "keede", "kide", "कीड़", "कीडे", "कीट", "इल्ली",
                       "रोग", "फवारणी", "छिड़काव", "किडे", "कीड"],
     "fertiliser": ["fertili", "urea", "dap", "manure", "compost", "khad", "khat", "खाद", "उर्वरक", "यूरिया",
                     "खत", "युरिया", "शेणखत"],
-    "weeding": ["weed", "nindai", "khurpani", "निराई", "गुड़ाई", "खुरपणी", "तण", "निंदणी", "कोळपणी"],
+    "weeding": ["weed", "weeds", "weeding", "nindai", "khurpani", "निराई", "गुड़ाई", "खुरपणी", "तण", "निंदणी", "कोळपणी"],
     "irrigation": ["irrigat", "water", "watered", "pani", "sinchai", "पानी", "सिंचाई", "पाणी", "सिंचन"],
     "observation": ["noticed", "saw", "checked", "देखा", "पाहिले", "पाहिलं", "बघितलं"],
 }
@@ -302,7 +302,7 @@ def parse_field(field: str, text: str, context: dict | None = None) -> dict:
         return {"issue": None if v else "empty", "value": v}
     if field == "village":
         v = extract_village(text) or _first_words(text, 3)
-        return {"issue": None if v else "empty", "value": v}
+        return {"issue": None if v else "empty", "value": v, "location": geo.resolve_location(text)}
     if field == "location":
         return geo.resolve_location(text)
     if field == "land":

@@ -9,6 +9,7 @@ import AboutYou from "@/pages/AboutYou";
 import FarmDetails from "@/pages/FarmDetails";
 import Crops from "@/pages/Crops";
 import Dashboard from "@/pages/Dashboard";
+import Learn from "@/pages/Learn";
 import ComingSoon from "@/pages/ComingSoon";
 import { Loader } from "@/components/Loader";
 
@@ -33,6 +34,7 @@ function App() {
             <Route path="/farm" element={<Guard allow={["farm"]}><FarmDetails /></Guard>} />
             <Route path="/crops" element={<Guard allow={["crop", "dashboard"]}><Crops /></Guard>} />
             <Route path="/dashboard" element={<Guard allow={["dashboard"]}><Dashboard /></Guard>} />
+            <Route path="/learn" element={<Guard allow={["dashboard"]}><Learn /></Guard>} />
             <Route path="/coming-soon" element={<Guard allow={["outside"]}><ComingSoon /></Guard>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

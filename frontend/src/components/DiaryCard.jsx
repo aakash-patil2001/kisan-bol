@@ -34,7 +34,7 @@ const Recorded = ({ entry }) => {
   const { t } = useApp();
   const l = useEntryLabels()(entry);
   return (
-    <div className="mt-5 rounded-3xl bg-[var(--kb-cream)] p-5 kb-rise" data-testid="diary-recorded-card">
+    <div className="mt-5 rounded-[18px] bg-[var(--kb-cream)] p-5 kb-rise" data-testid="diary-recorded-card">
       <p className="flex items-center gap-2 font-semibold text-[var(--kb-leaf)]"><CheckCircle2 className="w-5 h-5" /> {t("justRecorded")}</p>
       <p className="mt-2 text-sm text-[#708277]">{t("youWrote")}</p>
       <p className="text-lg leading-relaxed text-[#1A241E]" data-testid="diary-recorded-text">“{entry.text}”</p>
@@ -68,6 +68,8 @@ export const DiaryCard = ({ entries, onAdded }) => {
   const [date, setDate] = useState(today());
   const [last, setLast] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [filter, setFilter] = useState("all");
+  const shown = filter === "all" ? entries : entries.filter((e) => e.crop === farmer.selected_crop);
 
   const submit = async (text) => {
     setBusy(true);
@@ -84,7 +86,7 @@ export const DiaryCard = ({ entries, onAdded }) => {
   };
 
   return (
-    <section className="rounded-[2rem] overflow-hidden shadow-[0_24px_50px_-28px_rgba(27,59,43,0.7)]" data-testid="my-farm-diary-section">
+    <section className="rounded-[22px] overflow-hidden shadow-[0_24px_50px_-28px_rgba(27,59,43,0.7)]" data-testid="my-farm-diary-section">
       <div className="bg-[var(--kb-forest)] text-[var(--kb-cream)] p-6 sm:p-8 relative">
         <BookOpen className="absolute right-5 top-5 w-24 h-24 text-white/5" />
         <p className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--kb-wheat)]"><BookOpen className="w-4 h-4" /> {t("diaryTitle")}</p>
@@ -101,12 +103,25 @@ export const DiaryCard = ({ entries, onAdded }) => {
         {last && <Recorded entry={last} />}
       </div>
       <div className="bg-white p-6 sm:p-8">
-        <h3 className="font-display text-2xl text-[var(--kb-forest)] mb-4">{t("entriesTitle")}</h3>
-        {entries.length === 0 ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 className="font-display text-2xl text-[var(--kb-forest)]">{t("entriesTitle")}</h3>
+            <p className="text-sm text-[#708277]" data-testid="diary-count">{t("entriesCount", { n: shown.length })}</p>
+          </div>
+          <div className="flex gap-1 rounded-full bg-[var(--kb-sand)] p-1">
+            {["all", "current"].map((f) => (
+              <button key={f} onClick={() => setFilter(f)} data-testid={`diary-filter-${f}`}
+                className={`rounded-full px-4 h-10 text-sm font-semibold ${filter === f ? "bg-white text-[var(--kb-forest)] shadow-sm" : "text-[#4A5850]"}`}>
+                {t(f === "all" ? "filterAll" : "filterCurrent")}
+              </button>
+            ))}
+          </div>
+        </div>
+        {shown.length === 0 ? (
           <p className="text-base text-[#4A5850]" data-testid="diary-empty">{t("noEntries")}</p>
         ) : (
-          <ol className="max-h-[440px] overflow-y-auto pr-2" data-testid="diary-entries-list">
-            {entries.map((e) => <EntryRow key={e.id} e={e} />)}
+          <ol className="max-h-[520px] overflow-y-auto pr-2" data-testid="diary-entries-list">
+            {shown.map((e) => <EntryRow key={e.id} e={e} />)}
           </ol>
         )}
       </div>

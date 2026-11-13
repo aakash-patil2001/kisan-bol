@@ -5,6 +5,7 @@ import { TopBar } from "@/components/TopBar";
 import { AssistantBubble, Chip, UserBubble } from "@/components/Bubbles";
 import { Composer } from "@/components/Composer";
 import { FarmSummary } from "@/components/FarmSummary";
+import { OnboardingHeader } from "@/components/OnboardingHeader";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
@@ -130,11 +131,8 @@ export default function FarmDetails() {
     <main className="min-h-screen bg-[var(--kb-cream)]" data-testid="farm-details-page">
       <div className="mx-auto max-w-2xl px-5 pb-10">
         <TopBar />
-        <div className="flex gap-1.5 mb-4" data-testid="farm-step-indicator">
-          {STEPS.map((s, i) => (
-            <span key={s} className={`h-1.5 flex-1 rounded-full ${i < idx ? "bg-[var(--kb-leaf)]" : i === idx ? "bg-[var(--kb-ochre)]" : "bg-[#E0D7C6]"}`} />
-          ))}
-        </div>
+        <OnboardingHeader step={2} progress={Math.min(idx, STEPS.length) / STEPS.length}
+          sub={done ? null : t("questionOf", { n: idx + 1, total: STEPS.length })} />
         <div className="space-y-4">
           {msgs.map((m, i) => {
             if (m.role === "u") return <UserBubble key={i} text={m.text} />;

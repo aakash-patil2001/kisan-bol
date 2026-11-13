@@ -19,7 +19,7 @@ export const Composer = ({ onSubmit, placeholder, busy, testid = "chat", dark, r
 
   return (
     <div data-testid={`${testid}-composer`}>
-      <div className={`rounded-3xl border-2 ${shell} focus-within:border-[var(--kb-ochre)] transition-colors p-2`}>
+      <div className={`rounded-[20px] border-2 ${shell} focus-within:border-[var(--kb-ochre)] transition-colors p-2`}>
         <textarea
           ref={ref}
           rows={rows}
@@ -48,7 +48,7 @@ export const Composer = ({ onSubmit, placeholder, busy, testid = "chat", dark, r
           >
             <Mic className="w-5 h-5" />
           </button>
-          <span className="flex-1 text-sm text-[#4A5850] hidden sm:block">{t("typeOrDictate")}</span>
+          <span className={`flex-1 text-sm leading-snug ${dark ? "text-[#4A5850]" : "text-[#4A5850]"}`}>{t("typeOrDictate")}</span>
           <button
             type="button"
             onClick={submit}

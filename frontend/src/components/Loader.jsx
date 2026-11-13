@@ -6,12 +6,12 @@ export const Loader = () => (
   </div>
 );
 
-export const Logo = ({ small }) => (
+export const Logo = ({ small, light }) => (
   <div className="flex items-center gap-2" data-testid="brand-logo">
-    <span className={`grid place-items-center rounded-full bg-[var(--kb-forest)] text-[var(--kb-wheat)] ${small ? "w-9 h-9" : "w-11 h-11"}`}>
+    <span className={`grid place-items-center rounded-full ${light ? "bg-[var(--kb-wheat)] text-[var(--kb-forest)]" : "bg-[var(--kb-forest)] text-[var(--kb-wheat)]"} ${small ? "w-9 h-9" : "w-11 h-11"}`}>
       <Sprout className={small ? "w-5 h-5" : "w-6 h-6"} />
     </span>
-    <span className={`font-display text-[var(--kb-forest)] ${small ? "text-xl" : "text-2xl"}`}>Kisan Bol</span>
+    <span className={`font-display ${light ? "text-[var(--kb-cream)]" : "text-[var(--kb-forest)]"} ${small ? "text-xl" : "text-2xl"}`}>Kisan Bol</span>
   </div>
 );
 

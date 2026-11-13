@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Rozha+One&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -60,9 +60,10 @@
 }
 
 .font-display {
-    font-family: "Rozha One", "Mukta", serif;
-    font-weight: 400;
-    letter-spacing: 0.005em;
+    font-family: "Fraunces", "Tiro Devanagari Marathi", serif;
+    font-weight: 500;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.01em;
 }
 
 .kb-grain {
@@ -72,8 +73,30 @@
 .kb-card {
     background: #fff;
     border: 1px solid #E0D7C6;
-    border-radius: 1.5rem;
+    border-radius: 18px;
     box-shadow: 0 1px 2px rgba(27, 59, 43, 0.04), 0 8px 24px -12px rgba(27, 59, 43, 0.12);
+}
+
+.kb-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.kb-scroll-x {
+    scrollbar-width: none;
+}
+.kb-scroll-x::-webkit-scrollbar {
+    display: none;
+}
+
+@keyframes kb-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.kb-fade {
+    animation: kb-fade 900ms ease both;
 }
 
 .kb-press {
@@ -108,6 +131,6 @@
 .kb-wave span:nth-child(3) { animation-delay: 300ms; }
 
 @media (prefers-reduced-motion: reduce) {
-    .kb-rise, .kb-wave span { animation: none !important; }
+    .kb-rise, .kb-fade, .kb-wave span { animation: none !important; }
     .kb-press { transition: none; }
 }

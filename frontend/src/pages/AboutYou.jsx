@@ -4,6 +4,7 @@ import { Check, Loader2 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
 import { AssistantBubble, Chip, UserBubble } from "@/components/Bubbles";
 import { Composer } from "@/components/Composer";
+import { OnboardingHeader } from "@/components/OnboardingHeader";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
@@ -130,7 +131,8 @@ export default function AboutYou() {
     <main className="min-h-screen bg-[var(--kb-cream)]" data-testid="about-you-page">
       <div className="mx-auto max-w-2xl px-5 pb-10">
         <TopBar />
-        <div className="space-y-4 mt-2" data-testid="intro-chat">
+        <OnboardingHeader step={1} progress={{ intro: 0.15, name: 0.4, location: 0.6, village: 0.75, confirm: 0.95 }[phase]} />
+        <div className="space-y-5 mt-2" data-testid="intro-chat">
           <AssistantBubble text={t("introGreet")} listenId="tts-listen-intro-greet" />
           {msgs.map((m, i) =>
             m.role === "a" ? (

@@ -7,7 +7,7 @@ import { LANGS } from "@/lib/i18n";
 
 const LANG_LABEL = { en: "English", hi: "हिंदी", mr: "मराठी" };
 
-const Settings = () => {
+export const Settings = () => {
   const { t, lang, setLang, farmer, setFarmer } = useApp();
   const nav = useNavigate();
   return (

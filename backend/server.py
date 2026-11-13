@@ -19,7 +19,7 @@ from starlette.middleware.cors import CORSMiddleware
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from kisan import content, geo, nlp, recommend, tts  # noqa: E402
+from kisan import content, geo, learn, nlp, recommend, tts  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
@@ -130,8 +130,9 @@ async def root():
 
 @api.get("/content")
 async def get_content():
-    return {"crops": content.CROPS, "lifecycle": content.LIFECYCLE, "schemes": content.SCHEMES,
-            "tech": content.TECH, "statuses": content.SCHEME_STATUSES, "talukas": geo.supported_talukas()}
+    schemes = [{**s, "official_link": learn.SCHEME_LINKS.get(s["id"]), "benefits": None} for s in content.SCHEMES]
+    return {"crops": content.CROPS, "lifecycle": content.LIFECYCLE, "schemes": schemes,
+            "tech": content.TECH, "topics": learn.TOPICS, "statuses": content.SCHEME_STATUSES, "talukas": geo.supported_talukas()}
 
 
 # ---------- farmer ----------

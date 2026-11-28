@@ -240,7 +240,7 @@ async def progress(fid: str):
     done = {e["stage"] for e in entries}
     completed = [s for s in order if s in done]
     current = max(completed, key=order.index) if completed else None
-    upcoming = [s for s in order if s not in done and (current is None or order.index(s) > order.index(current))]
+    upcoming = [s for s in order if s not in done]
     return {"crop": crop, "illustrative": True, "stages": order, "completed": completed, "current": current,
             "next": upcoming[0] if upcoming else None, "upcoming": upcoming,
             "percent": round(100 * len(completed) / len(order))}

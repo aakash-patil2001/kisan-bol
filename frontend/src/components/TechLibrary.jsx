@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Beaker, Bug, Droplets, FlaskConical, Info, Leaf, Play, Sprout, Tractor, Waves, Lightbulb, Cog } from "lucide-react";
+import { Beaker, Bug, Droplets, ExternalLink, FlaskConical, Info, Leaf, Play, Sprout, Tractor, Waves, Lightbulb, Cog } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ListenButton } from "@/components/ListenButton";
 import { useApp } from "@/context/AppContext";
@@ -32,20 +32,24 @@ const VideoCard = ({ v, onPlay }) => {
   );
 };
 
-const VideoModal = ({ video, onClose }) => (
+const VideoModal = ({ video, onClose, openLabel }) => (
   <Dialog open={!!video} onOpenChange={(o) => !o && onClose()}>
-    <DialogContent className="max-w-[96vw] sm:max-w-3xl p-0 overflow-hidden bg-black border-0 rounded-[18px]" data-testid="video-modal">
+    <DialogContent className="max-w-[96vw] sm:max-w-3xl p-0 overflow-hidden bg-black border-0 rounded-[18px] [&>button]:z-10 [&>button]:grid [&>button]:place-items-center [&>button]:w-11 [&>button]:h-11 [&>button]:rounded-full [&>button]:bg-white [&>button]:text-[var(--kb-forest)] [&>button]:opacity-100 [&>button]:right-3 [&>button]:top-3 [&>button_svg]:w-5 [&>button_svg]:h-5" data-testid="video-modal">
       <DialogTitle className="sr-only">{video?.title}</DialogTitle>
       {video && (
         <>
           <div className="aspect-video">
             <iframe title={video.title} className="w-full h-full" data-testid="video-iframe"
-              src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
               allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           </div>
           <div className="px-5 py-4 bg-[var(--kb-forest)] text-[var(--kb-cream)]">
             <p className="font-semibold leading-snug">{video.title}</p>
             <p className="text-sm text-[var(--kb-cream)]/70">{video.source}</p>
+            <a href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer" data-testid="video-open-youtube-link"
+              className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--kb-wheat)] underline underline-offset-4">
+              {openLabel} <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </>
       )}
@@ -103,7 +107,7 @@ export const TechLibrary = () => {
           <p className="mt-4 flex gap-2 text-sm text-[#708277] leading-relaxed"><Info className="w-4 h-4 shrink-0 mt-0.5" /> {t("videoNote")}</p>
         </div>
       </section>
-      <VideoModal video={video} onClose={() => setVideo(null)} />
+      <VideoModal video={video} onClose={() => setVideo(null)} openLabel={t("openYoutube")} />
     </div>
   );
 };

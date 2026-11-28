@@ -56,10 +56,11 @@ const HeroSlides = () => {
   return (
     <div className="absolute inset-0" aria-hidden="true">
       {SLIDES.map((src, idx) => (
-        <img key={src} src={src} alt="" className={`absolute inset-0 w-full h-full object-cover ${idx === i ? "opacity-100" : "opacity-0"} ${idx === i && !reduce ? "scale-105" : "scale-100"}`} style={{ transition: "opacity 1400ms ease, transform 7000ms ease-out" }} />
+        <img key={src} src={src} alt="" className={`absolute inset-0 w-full h-full object-cover object-[45%_80%] sm:object-center ${idx === i ? "opacity-100" : "opacity-0"} ${idx === i && !reduce ? "scale-105" : "scale-100"}`} style={{ transition: "opacity 1400ms ease, transform 7000ms ease-out" }} />
       ))}
-      <div className="absolute inset-0 bg-[#0F2419]/45" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,36,25,0.95)_0%,rgba(15,36,25,0.55)_45%,rgba(15,36,25,0.15)_100%)]" />
+      <div className="absolute inset-0 bg-[#0F2419]/10" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,36,25,0.96)_0%,rgba(15,36,25,0.6)_38%,rgba(15,36,25,0)_72%)]" />
+      <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(to_bottom,rgba(15,36,25,0.45),transparent)]" />
     </div>
   );
 };

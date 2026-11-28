@@ -30,6 +30,7 @@ def extract_name(text: str) -> str | None:
     t = _norm(text)
     patterns = [
         r"(?:my name is|name is|i am|i'm|this is|myself|mera naam|mera nam|maza nav|majha nav|maz nav|maaz naav)\s+([A-Za-z][A-Za-z.]+(?:\s+[A-Z][a-z]+)?)",
+        rf"(?:मेरा नाम|माझं नाव|माझे नाव|माझ नाव|नाव|नाम)\s+([A-Za-z][A-Za-z.]+)",
         rf"(?:मेरा नाम|नाम)\s+([{_DEV}]+(?:\s+[{_DEV}]+)?)\s+(?:है|हैं)",
         rf"(?:मेरा नाम|माझं नाव|माझे नाव|माझ नाव|माझं नाव|नाव)\s+([{_DEV}]+)",
         rf"(?:मैं|मी)\s+([{_DEV}]+)",

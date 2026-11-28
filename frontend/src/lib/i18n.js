@@ -253,6 +253,7 @@ const S = {
     officialLink: "Official website",
     linkNA: "Official link not verified yet",
     demoInfo: "Demo information",
+    openYoutube: "Open on YouTube",
   },
   hi: {
     demo: "डेमो",
@@ -508,6 +509,7 @@ const S = {
     officialLink: "आधिकारिक वेबसाइट",
     linkNA: "आधिकारिक लिंक अभी पक्का नहीं",
     demoInfo: "डेमो जानकारी",
+    openYoutube: "YouTube पर खोलें",
   },
   mr: {
     demo: "डेमो",
@@ -763,6 +765,7 @@ const S = {
     officialLink: "अधिकृत संकेतस्थळ",
     linkNA: "अधिकृत लिंक अजून प्रमाणित नाही",
     demoInfo: "डेमो माहिती",
+    openYoutube: "YouTube वर उघडा",
   },
 };
 

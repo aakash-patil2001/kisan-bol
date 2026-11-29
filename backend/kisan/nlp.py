@@ -244,24 +244,33 @@ ACTIVITIES = {
                           "जुताई", "हल", "नांगर", "नांगरणी", "मशागत", "वखरणी", "कुळव", "खेत तैयार"],
     "sowing": ["sow", "sowing", "sowed", "sown", "seed", "seeds", "planted", "planting", "buvai", "perni", "बुवाई",
                "बोवाई", "बुआई", "बीज", "पेरणी", "पेरले", "पेरली", "लागवड", "बोया"],
+    "germination": ["germinat", "sprout", "sprouted", "ugaa", "uga", "ankur", "अंकुर", "अंकुरण", "उगवण", "उगवले", "उगले", "उग आया"],
+    "selling": ["sell", "sold", "selling", "becha", "bech", "vikri", "vikla", "vikले", "mandi", "market", "बेचा", "बेची", "बिक्री",
+                 "बेचना", "विकले", "विकली", "विक्री", "मंडी", "बाजार", "बाजारात"],
+    "flowering": ["flower", "flowering", "bloom", "phool", "phul", "फूल", "फुल", "फुलोरा", "फुले", "मोहोर"],
+    "pod_formation": ["pod", "pods", "sheng", "fali", "phali", "फली", "फलियाँ", "शेंग", "शेंगा", "दाणे भर"],
     "harvest": ["harvest", "cutting", "katai", "kaapni", "कटाई", "काढणी", "कापणी", "वेचणी", "तोड़ाई"],
     "pest_disease": ["insect", "pest", "pests", "worm", "worms", "disease", "spray", "keede", "kide", "कीड़", "कीडे", "कीट", "इल्ली",
                       "रोग", "फवारणी", "छिड़काव", "किडे", "कीड"],
     "fertiliser": ["fertili", "urea", "dap", "manure", "compost", "khad", "khat", "खाद", "उर्वरक", "यूरिया",
                     "खत", "युरिया", "शेणखत"],
     "weeding": ["weed", "weeds", "weeding", "nindai", "khurpani", "निराई", "गुड़ाई", "खुरपणी", "तण", "निंदणी", "कोळपणी"],
-    "irrigation": ["irrigat", "water", "watered", "pani", "sinchai", "पानी", "सिंचाई", "पाणी", "सिंचन"],
+    "irrigation": ["irrigat", "water", "watered", "watering", "paani", "pani", "sinchai", "पानी", "सिंचाई", "पाणी", "सिंचन"],
     "observation": ["noticed", "saw", "checked", "देखा", "पाहिले", "पाहिलं", "बघितलं"],
 }
 
 ACTIVITY_STAGE = {
-    "land_preparation": "land_preparation",
+    "land_preparation": "field_preparation",
     "sowing": "sowing",
-    "fertiliser": "nutrient_management",
+    "germination": "germination",
+    "fertiliser": "fertilizer",
     "weeding": "weeding",
     "irrigation": "irrigation",
-    "pest_disease": "crop_protection",
+    "pest_disease": "spraying",
+    "flowering": "flowering",
+    "pod_formation": "pod_formation",
     "harvest": "harvest",
+    "selling": "selling",
 }
 
 

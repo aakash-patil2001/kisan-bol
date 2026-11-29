@@ -19,7 +19,7 @@ from starlette.middleware.cors import CORSMiddleware
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from kisan import content, geo, learn, nlp, recommend, tts  # noqa: E402
+from kisan import content, data, eligibility, geo, learn, nlp, recommend, tts  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
@@ -91,6 +91,8 @@ class LocationIn(BaseModel):
 class DiaryIn(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
     date: Optional[DateType] = None
+    as_note: bool = False                       # save without advancing a stage (options "No" / "Something else")
+    backfill: list[str] = Field(default_factory=list)  # earlier stage ids to log as done (option "Yes")
 
 
 class SchemeIn(BaseModel):
@@ -100,6 +102,33 @@ class SchemeIn(BaseModel):
 class StatusIn(BaseModel):
     status: str
     note: Optional[str] = None
+
+
+class LastSeasonIn(BaseModel):
+    crops: list[str] = Field(default_factory=list)          # crop ids
+    crops_raw: Optional[str] = None                          # free text as spoken
+    problems: list[str] = Field(default_factory=list)        # keys from content.LAST_SEASON_PROBLEMS
+    problems_other: Optional[str] = None
+    harvest_quintals: Optional[float] = Field(default=None, ge=0)
+    sell_price_per_quintal: Optional[float] = Field(default=None, ge=0)
+    buyer_type: Optional[str] = None                         # key from content.LAST_SEASON_BUYERS
+    buyer_name: Optional[str] = None
+    payment_status: Optional[str] = None                     # key from content.LAST_SEASON_PAYMENT
+    completed: bool = True
+
+
+class EligibilityIn(BaseModel):
+    land_tenure: Optional[str] = None            # own | lease | sharecrop
+    land_acres: Optional[float] = Field(default=None, ge=0)
+    state: Optional[str] = None
+    district: Optional[str] = None
+    land_record_in_name: Optional[bool] = None
+    aadhaar_bank_linked: Optional[bool] = None
+    has_kcc: Optional[bool] = None
+    crop_insured: Optional[bool] = None
+    family_excluded: Optional[bool] = None       # any IT payer / govt employee / pensioner in family
+    irrigation_source: Optional[str] = None
+    social_category: Optional[str] = None        # general|obc|sc|st|prefer_not
 
 
 class TTSIn(BaseModel):
@@ -130,9 +159,15 @@ async def root():
 
 @api.get("/content")
 async def get_content():
-    schemes = [{**s, "official_link": learn.SCHEME_LINKS.get(s["id"]), "benefits": None} for s in content.SCHEMES]
-    return {"crops": content.CROPS, "lifecycle": content.LIFECYCLE, "schemes": schemes,
-            "tech": content.TECH, "topics": learn.TOPICS, "statuses": content.SCHEME_STATUSES, "talukas": geo.supported_talukas()}
+    schemes = []
+    for s in data.schemes():
+        schemes.append({**s,
+                        "desc": s["benefit"], "benefits": s["benefit"], "eligibility": s["eligibility_summary"],
+                        "process": s["apply"]["offline"], "official_link": s["apply"]["website"], "deadline": None})
+    return {"crops": content.CROPS, "lifecycle": data.all_stages(), "schemes": schemes,
+            "tech": content.TECH, "topics": learn.TOPICS, "statuses": content.SCHEME_STATUSES, "talukas": geo.supported_talukas(),
+            "last_season_options": {"problems": content.LAST_SEASON_PROBLEMS, "buyers": content.LAST_SEASON_BUYERS,
+                                    "payment": content.LAST_SEASON_PAYMENT}}
 
 
 # ---------- farmer ----------
@@ -209,6 +244,51 @@ async def recommendations(fid: str):
     return {"demo": True, "items": recommend.recommend(farmer)}
 
 
+# ---------- last season ----------
+def _last_season_summary(record: dict) -> dict:
+    """Attach official MSP comparison per crop. Never guesses: missing => has_msp False."""
+    price = record.get("sell_price_per_quintal")
+    comparisons = []
+    for crop in record.get("crops") or []:
+        msp = data.msp_for(crop)
+        comparisons.append({
+            "crop": crop,
+            "has_msp": msp is not None,
+            "msp": (msp or {}).get("msp"),
+            "marketing_season": (msp or {}).get("marketing_season"),
+            "source_url": (msp or {}).get("source_url"),
+            "sold_price": price,
+            # gap only meaningful when we have both an official MSP and a sell price
+            "gap": (round(price - msp["msp"]) if (msp and price) else None),
+        })
+    return {"record": record, "msp": comparisons}
+
+
+@api.get("/farmers/{fid}/last-season")
+async def get_last_season(fid: str):
+    farmer = await get_active_farmer(fid)
+    record = farmer.get("last_season")
+    if not record:
+        return {"record": None, "msp": []}
+    return _last_season_summary(record)
+
+
+@api.put("/farmers/{fid}/last-season")
+async def save_last_season(fid: str, body: LastSeasonIn):
+    await get_active_farmer(fid)
+    data_in = body.model_dump()
+    data_in["crops"] = [c for c in data_in["crops"] if c in content.CROPS or c in nlp.CROP_WORDS]
+    data_in["problems"] = [p for p in data_in["problems"] if p in content.LAST_SEASON_PROBLEMS]
+    if data_in.get("buyer_type") and data_in["buyer_type"] not in content.LAST_SEASON_BUYERS:
+        raise HTTPException(422, "unknown_buyer")
+    if data_in.get("payment_status") and data_in["payment_status"] not in content.LAST_SEASON_PAYMENT:
+        raise HTTPException(422, "unknown_payment_status")
+    data_in["updated_at"] = now()
+    await db.farmers.update_one({"id": fid}, {"$set": {"last_season": data_in, "updated_at": now()}})
+    return _last_season_summary(data_in)
+
+
+
 # ---------- diary & progress ----------
 @api.get("/farmers/{fid}/diary")
 async def list_diary(fid: str):
@@ -220,34 +300,60 @@ async def list_diary(fid: str):
 async def add_diary(fid: str, body: DiaryIn):
     farmer = await get_active_farmer(fid)
     crop = farmer.get("selected_crop")
-    if body.date and body.date > datetime.now(timezone.utc).date():
+    entry_date = (body.date or datetime.now(timezone.utc).date())
+    if entry_date > datetime.now(timezone.utc).date():
         raise HTTPException(422, "future_date")
+    date_str = entry_date.isoformat()
+
+    stages = data.crop_stages(crop)
+    by_id = {s["id"]: s for s in stages}
+    order = [s["id"] for s in stages]
+
     cls = nlp.classify_activity(body.text)
+    stage = None if body.as_note else cls["stage"]
+
+    # option "Yes": backfill the earlier stages the farmer confirms are already done
+    logged = {e["stage"] async for e in db.diary_entries.find({"farmer_id": fid, "crop": crop, "stage": {"$ne": None}}, {"stage": 1})}
+    for sid in body.backfill:
+        if sid in by_id and sid not in logged:
+            bf = {"id": str(uuid.uuid4()), "farmer_id": fid, "text": "", "activity": "other", "stage": sid,
+                  "crop": crop, "date": date_str, "created_at": now(), "backfilled": True}
+            await db.diary_entries.insert_one(dict(bf))
+            logged.add(sid)
+
+    # stage-order validation: a later stage logged before an earlier CORE stage needs confirmation
+    if stage and not body.backfill:
+        idx = order.index(stage)
+        missing = [s for s in stages if s["core"] and order.index(s["id"]) < idx and s["id"] not in logged]
+        if missing:
+            return {"status": "needs_confirmation", "target": {"id": stage, "name": by_id[stage]["name"]},
+                    "missing": [{"id": m["id"], "name": m["name"]} for m in missing],
+                    "flexible": by_id[stage].get("flexible", False)}
+
     entry = {"id": str(uuid.uuid4()), "farmer_id": fid, "text": body.text.strip(), "activity": cls["activity"],
-             "stage": cls["stage"], "crop": crop, "date": (body.date or datetime.now(timezone.utc).date()).isoformat(),
-             "created_at": now()}
+             "stage": stage, "crop": crop, "date": date_str, "created_at": now()}
     await db.diary_entries.insert_one(dict(entry))
-    return entry
+    return {"status": "saved", "entry": entry}
 
 
 @api.get("/farmers/{fid}/progress")
 async def progress(fid: str):
     farmer = await get_active_farmer(fid)
     crop = farmer.get("selected_crop")
-    stages = content.CROP_LIFECYCLE.get(crop, content.LIFECYCLE)
-    order = [s["id"] for s in stages]
+    order = [s["id"] for s in data.crop_stages(crop)]
     entries = await db.diary_entries.find({"farmer_id": fid, "crop": crop, "stage": {"$ne": None}}, NO_ID).to_list(1000)
     done = {e["stage"] for e in entries}
     completed = [s for s in order if s in done]
     current = max(completed, key=order.index) if completed else None
-    upcoming = [s for s in order if s not in done]
+    cur_idx = order.index(current) if current else -1
+    upcoming = [s for i, s in enumerate(order) if i > cur_idx and s not in done]
     return {"crop": crop, "illustrative": True, "stages": order, "completed": completed, "current": current,
             "next": upcoming[0] if upcoming else None, "upcoming": upcoming,
             "percent": round(100 * len(completed) / len(order))}
 
 
 # ---------- schemes ----------
-SCHEME_IDS = {s["id"] for s in content.SCHEMES}
+SCHEME_IDS = data.scheme_ids()
 
 
 @api.get("/farmers/{fid}/schemes")
@@ -289,6 +395,22 @@ async def update_track(fid: str, tid: str, body: StatusIn):
     if not res.matched_count:
         raise HTTPException(404, "track_not_found")
     return await db.scheme_tracks.find_one({"id": tid}, NO_ID)
+
+
+# ---------- scheme eligibility ----------
+@api.get("/farmers/{fid}/eligibility")
+async def get_eligibility(fid: str):
+    farmer = await get_active_farmer(fid)
+    profile = farmer.get("eligibility")
+    return {"profile": profile, "groups": eligibility.evaluate_all(profile) if profile else None}
+
+
+@api.post("/farmers/{fid}/eligibility")
+async def run_eligibility(fid: str, body: EligibilityIn):
+    await get_active_farmer(fid)
+    profile = body.model_dump()
+    await db.farmers.update_one({"id": fid}, {"$set": {"eligibility": profile, "updated_at": now()}})
+    return {"profile": profile, "groups": eligibility.evaluate_all(profile)}
 
 
 # ---------- TTS ----------

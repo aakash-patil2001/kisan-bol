@@ -1,0 +1,365 @@
+{
+ "_about": "Official Minimum Support Prices (MSP) copied from Government of India CCEA press releases on pib.gov.in. Unit: INR per quintal. Never add a value without an official source_url. Crops/seasons not listed => app shows 'MSP data not available yet'.",
+ "unit": "INR_per_quintal",
+ "last_verified": "2026-11-29",
+ "sources": {
+  "pib_2260617": {
+   "title": "PIB, 13 May 2026 - Cabinet approves MSP for Kharif Crops for Marketing Season 2026-27",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  "pib_2131983": {
+   "title": "PIB, 28 May 2025 - Cabinet approves MSP for Kharif Crops for Marketing Season 2025-26 (table also lists MSP 2024-25)",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  "pib_2173567": {
+   "title": "PIB, 01 Oct 2025 - Cabinet approves MSP for Rabi Crops for Marketing Season 2026-27 (table also lists RMS 2025-26)",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173567"
+  }
+ },
+ "entries": [
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "rice",
+   "variety": "common",
+   "msp": 2441,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "rice",
+   "variety": "grade_a",
+   "msp": 2461,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "jowar",
+   "variety": "hybrid",
+   "msp": 4023,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "jowar",
+   "variety": "maldandi",
+   "msp": 4073,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "bajra",
+   "variety": null,
+   "msp": 2900,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "maize",
+   "variety": null,
+   "msp": 2410,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "tur",
+   "variety": null,
+   "msp": 8450,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "moong",
+   "variety": null,
+   "msp": 8780,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "urad",
+   "variety": null,
+   "msp": 8200,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "groundnut",
+   "variety": null,
+   "msp": 7517,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "soybean",
+   "variety": "yellow",
+   "msp": 5708,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "cotton",
+   "variety": "medium_staple",
+   "msp": 8267,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2026",
+   "marketing_season": "KMS 2026-27",
+   "crop": "cotton",
+   "variety": "long_staple",
+   "msp": 8667,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260617"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "rice",
+   "variety": "common",
+   "msp": 2369,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "rice",
+   "variety": "grade_a",
+   "msp": 2389,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "jowar",
+   "variety": "hybrid",
+   "msp": 3699,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "jowar",
+   "variety": "maldandi",
+   "msp": 3749,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "bajra",
+   "variety": null,
+   "msp": 2775,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "maize",
+   "variety": null,
+   "msp": 2400,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "tur",
+   "variety": null,
+   "msp": 8000,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "moong",
+   "variety": null,
+   "msp": 8768,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "urad",
+   "variety": null,
+   "msp": 7800,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "groundnut",
+   "variety": null,
+   "msp": 7263,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "soybean",
+   "variety": "yellow",
+   "msp": 5328,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "cotton",
+   "variety": "medium_staple",
+   "msp": 7710,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2025",
+   "marketing_season": "KMS 2025-26",
+   "crop": "cotton",
+   "variety": "long_staple",
+   "msp": 8110,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "rice",
+   "variety": "common",
+   "msp": 2300,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "rice",
+   "variety": "grade_a",
+   "msp": 2320,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "jowar",
+   "variety": "hybrid",
+   "msp": 3371,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "jowar",
+   "variety": "maldandi",
+   "msp": 3421,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "bajra",
+   "variety": null,
+   "msp": 2625,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "maize",
+   "variety": null,
+   "msp": 2225,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "tur",
+   "variety": null,
+   "msp": 7550,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "moong",
+   "variety": null,
+   "msp": 8682,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "urad",
+   "variety": null,
+   "msp": 7400,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "groundnut",
+   "variety": null,
+   "msp": 6783,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "soybean",
+   "variety": "yellow",
+   "msp": 4892,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "cotton",
+   "variety": "medium_staple",
+   "msp": 7121,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "kharif_2024",
+   "marketing_season": "KMS 2024-25",
+   "crop": "cotton",
+   "variety": "long_staple",
+   "msp": 7521,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131983"
+  },
+  {
+   "season_id": "rabi_2025_26",
+   "marketing_season": "RMS 2026-27",
+   "crop": "wheat",
+   "variety": null,
+   "msp": 2585,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173567"
+  },
+  {
+   "season_id": "rabi_2025_26",
+   "marketing_season": "RMS 2026-27",
+   "crop": "gram",
+   "variety": null,
+   "msp": 5875,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173567"
+  },
+  {
+   "season_id": "rabi_2024_25",
+   "marketing_season": "RMS 2025-26",
+   "crop": "wheat",
+   "variety": null,
+   "msp": 2425,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173567"
+  },
+  {
+   "season_id": "rabi_2024_25",
+   "marketing_season": "RMS 2025-26",
+   "crop": "gram",
+   "variety": null,
+   "msp": 5650,
+   "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173567"
+  }
+ ]
+}

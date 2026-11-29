@@ -6,6 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { TechLibrary } from "@/components/TechLibrary";
 import { SchemesList } from "@/components/SchemesPanel";
 import { SchemeTracker } from "@/components/SchemeTracker";
+import { EligibilityCheck } from "@/components/EligibilityCheck";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
 
@@ -59,7 +60,10 @@ export default function Learn() {
           <TechLibrary />
         ) : (
           <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
-            <SchemesList tracks={tracks} onInterested={interested} />
+            <div className="grid gap-10">
+              <EligibilityCheck />
+              <SchemesList tracks={tracks} onInterested={interested} />
+            </div>
             <div className="lg:sticky lg:top-4"><SchemeTracker tracks={tracks} onUpdated={loadTracks} /></div>
           </div>
         )}

@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Droplets, MapPin, RefreshCw, Ruler, CalendarRange } from "lucide-react";
+import { ArrowUpRight, Droplets, MapPin, RefreshCw, Ruler, CalendarRange, History, PlusCircle } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ListenButton } from "@/components/ListenButton";
 import { DiaryCard } from "@/components/DiaryCard";
 import { ProgressCard } from "@/components/ProgressCard";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
-import { pick } from "@/lib/i18n";
+import { pick, inr } from "@/lib/i18n";
 
 const LOCALE = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" };
 
@@ -38,6 +38,48 @@ const CropCard = () => {
           <RefreshCw className="w-4 h-4" /> {t("changeCrop")}
         </button>
       </div>
+    </div>
+  );
+};
+
+const LastSeasonCard = () => {
+  const { t, lang, farmer, content } = useApp();
+  const [sum, setSum] = useState(undefined); // undefined=loading, null=none, obj=record
+  useEffect(() => {
+    api.get(`/farmers/${farmer.id}/last-season`).then((r) => setSum(r.data.record ? r.data : null)).catch(() => setSum(null));
+  }, []);
+  if (sum === undefined) return null;
+  const cropLabel = (c) => (content.crops[c] ? pick(content.crops[c].name, lang) : c);
+  return (
+    <div className="kb-card p-5 sm:p-6" data-testid="dashboard-last-season-card">
+      <p className="inline-flex items-center gap-2 kb-eyebrow text-[var(--kb-ochre)]"><History className="w-4 h-4" /> {t("lsNavTitle")}</p>
+      {sum ? (
+        <>
+          <p className="mt-2 font-display text-2xl text-[var(--kb-forest)]" data-testid="dashboard-ls-crops">
+            {sum.record.crops.map(cropLabel).join(", ") || sum.record.crops_raw || "—"}
+          </p>
+          {sum.msp.filter((m) => m.sold_price).map((m) => (
+            <p key={m.crop} className="mt-1 text-sm">
+              {m.has_msp ? (
+                <span className="text-[#4A5850]">{cropLabel(m.crop)}: {t("lsYouSold", { price: inr(m.sold_price) })}, {t("lsMspWas", { msp: inr(m.msp), season: m.marketing_season })}</span>
+              ) : (
+                <span className="text-[#8A4B12]">{cropLabel(m.crop)}: {t("lsMspNA")}</span>
+              )}
+            </p>
+          ))}
+          <Link to="/last-season" data-testid="dashboard-ls-edit" className="kb-press mt-4 inline-flex items-center gap-2 rounded-full border-2 border-[var(--kb-forest)] px-4 h-11 font-semibold text-[var(--kb-forest)] hover:bg-[var(--kb-sand)]">
+            <RefreshCw className="w-4 h-4" /> {t("lsCardEdit")}
+          </Link>
+        </>
+      ) : (
+        <>
+          <p className="mt-2 font-display text-2xl text-[var(--kb-forest)]">{t("lsCardTitle")}</p>
+          <p className="mt-1 text-base text-[#4A5850]">{t("lsCardSub")}</p>
+          <Link to="/last-season" data-testid="dashboard-ls-add" className="kb-press mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--kb-forest)] text-[var(--kb-cream)] px-5 h-12 font-semibold">
+            <PlusCircle className="w-5 h-5" /> {t("lsCardCta")}
+          </Link>
+        </>
+      )}
     </div>
   );
 };
@@ -94,6 +136,7 @@ export default function Dashboard() {
         <DiaryCard entries={entries} onAdded={loadDiary} />
         <div className="grid gap-6">
           <ProgressCard progress={progress} />
+          <LastSeasonCard />
           <LearnTeaser />
         </div>
       </section>

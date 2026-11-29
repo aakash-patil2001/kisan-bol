@@ -1,0 +1,565 @@
+{
+ "_about": "Government scheme data for Kisan Bol. Eligibility, documents, links and helplines compiled from official sources (see source_url per scheme). Values marked TO_VERIFY need an official phone/link before showing as final. Final eligibility is always decided by the government department.",
+ "last_verified": "2026-11-29",
+ "default_steps": [
+  {
+   "en": "Check eligibility",
+   "hi": "पात्रता जाँचें",
+   "mr": "पात्रता तपासा"
+  },
+  {
+   "en": "Gather documents",
+   "hi": "दस्तावेज़ इकट्ठा करें",
+   "mr": "कागदपत्रे जमा करा"
+  },
+  {
+   "en": "Fill the application (online, CSC or agriculture office)",
+   "hi": "आवेदन भरें (ऑनलाइन, CSC या कृषि कार्यालय)",
+   "mr": "अर्ज भरा (ऑनलाइन, CSC किंवा कृषी कार्यालय)"
+  },
+  {
+   "en": "Submit documents",
+   "hi": "दस्तावेज़ जमा करें",
+   "mr": "कागदपत्रे सादर करा"
+  },
+  {
+   "en": "Verification by the department",
+   "hi": "विभाग द्वारा जाँच",
+   "mr": "विभागाकडून पडताळणी"
+  },
+  {
+   "en": "Approval",
+   "hi": "मंजूरी",
+   "mr": "मंजुरी"
+  },
+  {
+   "en": "Benefit received",
+   "hi": "लाभ मिला",
+   "mr": "लाभ मिळाला"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "pm_kisan",
+   "level": "central",
+   "verified": true,
+   "name": {
+    "en": "PM-KISAN",
+    "hi": "पीएम-किसान",
+    "mr": "पीएम-किसान"
+   },
+   "benefit": {
+    "en": "₹6,000 a year income support to landholding farmer families, in three ₹2,000 instalments.",
+    "hi": "भूमिधारक किसान परिवारों को सालाना ₹6,000 आय सहायता, ₹2,000 की तीन किश्तों में।",
+    "mr": "जमीनधारक शेतकरी कुटुंबांना वर्षाला ₹6,000 उत्पन्न सहाय्य, ₹2,000 च्या तीन हप्त्यांत."
+   },
+   "eligibility_summary": {
+    "en": "Landholding farmer families. Not for income-tax payers, government employees or higher pensioners.",
+    "hi": "भूमिधारक किसान परिवार। आयकरदाता, सरकारी कर्मचारी या बड़े पेंशनभोगी पात्र नहीं।",
+    "mr": "जमीनधारक शेतकरी कुटुंबे. आयकरदाते, सरकारी कर्मचारी किंवा मोठे निवृत्तिवेतनधारक पात्र नाहीत."
+   },
+   "documents": {
+    "en": [
+     "Aadhaar card",
+     "Bank account (Aadhaar-linked)",
+     "Land records (7/12 / 8A)"
+    ],
+    "hi": [
+     "आधार कार्ड",
+     "बैंक खाता (आधार से जुड़ा)",
+     "भूमि अभिलेख (7/12 / 8A)"
+    ],
+    "mr": [
+     "आधार कार्ड",
+     "बँक खाते (आधार-लिंक)",
+     "जमीन उतारा (७/१२ / ८अ)"
+    ]
+   },
+   "apply": {
+    "website": "https://www.pmkisan.gov.in/",
+    "offline": {
+     "en": "New Farmer Registration on pmkisan.gov.in, the PM-KISAN app, or a Common Service Centre (CSC).",
+     "hi": "pmkisan.gov.in पर नया किसान पंजीकरण, पीएम-किसान ऐप या CSC से।",
+     "mr": "pmkisan.gov.in वर नवीन शेतकरी नोंदणी, पीएम-किसान अ‍ॅप किंवा CSC मार्फत."
+    }
+   },
+   "status_link": "https://www.pmkisan.gov.in/",
+   "helplines": [
+    "155261",
+    "011-24300606"
+   ],
+   "source_url": "https://www.pmkisan.gov.in/",
+   "steps": null,
+   "rules": [
+    {
+     "field": "family_excluded",
+     "op": "falsy",
+     "value": true,
+     "fail": "exclude",
+     "reason": {
+      "en": "A family member is an income-tax payer, government employee or pensioner (₹10,000+/month). Such families are not eligible.",
+      "hi": "परिवार का कोई सदस्य आयकरदाता, सरकारी कर्मचारी या पेंशनभोगी (₹10,000+/माह) है। ऐसे परिवार पात्र नहीं हैं।",
+      "mr": "कुटुंबातील सदस्य आयकरदाता, सरकारी कर्मचारी किंवा निवृत्तिवेतनधारक (₹10,000+/महिना) आहे. अशी कुटुंबे पात्र नाहीत."
+     }
+    },
+    {
+     "field": "land_record_in_name",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "The land (7/12 extract) should be in the farmer family's name. The office will verify this.",
+      "hi": "भूमि (7/12 उतारा) किसान परिवार के नाम होनी चाहिए। कार्यालय इसकी जाँच करेगा।",
+      "mr": "जमीन (७/१२ उतारा) शेतकरी कुटुंबाच्या नावावर हवी. कार्यालय याची पडताळणी करेल."
+     }
+    },
+    {
+     "field": "aadhaar_bank_linked",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "Payment comes only to an Aadhaar-linked bank account. Link it to receive the benefit.",
+      "hi": "भुगतान केवल आधार से जुड़े बैंक खाते में आता है। लाभ पाने के लिए इसे लिंक करें।",
+      "mr": "पैसे फक्त आधार-लिंक बँक खात्यात येतात. लाभ मिळवण्यासाठी ते लिंक करा."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pmfby",
+   "level": "central",
+   "verified": true,
+   "name": {
+    "en": "PM Fasal Bima Yojana (PMFBY)",
+    "hi": "पीएम फसल बीमा योजना (PMFBY)",
+    "mr": "पीएम पीक विमा योजना (PMFBY)"
+   },
+   "benefit": {
+    "en": "Crop insurance against crop loss from natural causes. Farmer pays 2% (kharif) / 1.5% (rabi) of sum insured.",
+    "hi": "प्राकृतिक कारणों से फसल नुकसान पर फसल बीमा। किसान बीमित राशि का 2% (खरीफ) / 1.5% (रबी) देता है।",
+    "mr": "नैसर्गिक कारणांमुळे होणाऱ्या पीक नुकसानीसाठी पीक विमा. शेतकरी विमा रकमेच्या २% (खरीप)/१.५% (रब्बी) भरतो."
+   },
+   "eligibility_summary": {
+    "en": "Any farmer growing a notified crop in a notified area. Voluntary for all since 2021.",
+    "hi": "अधिसूचित क्षेत्र में अधिसूचित फसल उगाने वाला कोई भी किसान। 2021 से सभी के लिए स्वैच्छिक।",
+    "mr": "अधिसूचित क्षेत्रात अधिसूचित पीक घेणारा कोणताही शेतकरी. २०२१ पासून सर्वांसाठी ऐच्छिक."
+   },
+   "documents": {
+    "en": [
+     "Aadhaar card",
+     "Bank passbook",
+     "Land records (7/12)",
+     "Sown-crop self-declaration"
+    ],
+    "hi": [
+     "आधार कार्ड",
+     "बैंक पासबुक",
+     "भूमि अभिलेख (7/12)",
+     "बोई गई फसल का स्व-घोषणा"
+    ],
+    "mr": [
+     "आधार कार्ड",
+     "बँक पासबुक",
+     "जमीन उतारा (७/१२)",
+     "पेरलेल्या पिकाचे स्वयंघोषणापत्र"
+    ]
+   },
+   "apply": {
+    "website": "https://pmfby.gov.in/",
+    "offline": {
+     "en": "National Crop Insurance Portal (pmfby.gov.in), the Crop Insurance app, your bank branch, CSC or an authorised insurance agent.",
+     "hi": "राष्ट्रीय फसल बीमा पोर्टल (pmfby.gov.in), क्रॉप इंश्योरेंस ऐप, बैंक शाखा, CSC या अधिकृत बीमा एजेंट से।",
+     "mr": "राष्ट्रीय पीक विमा पोर्टल (pmfby.gov.in), क्रॉप इन्शुरन्स अ‍ॅप, बँक शाखा, CSC किंवा अधिकृत विमा एजंट मार्फत."
+    }
+   },
+   "status_link": "https://pmfby.gov.in/",
+   "helplines": [
+    "14447"
+   ],
+   "source_url": "https://pmfby.gov.in/pdf/Oprational_Guidelines.pdf",
+   "steps": null,
+   "rules": [
+    {
+     "field": "land_record_in_name",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "The land (7/12 extract) should be in the farmer family's name. The office will verify this.",
+      "hi": "भूमि (7/12 उतारा) किसान परिवार के नाम होनी चाहिए। कार्यालय इसकी जाँच करेगा।",
+      "mr": "जमीन (७/१२ उतारा) शेतकरी कुटुंबाच्या नावावर हवी. कार्यालय याची पडताळणी करेल."
+     }
+    },
+    {
+     "field": "state",
+     "op": "eq",
+     "value": "Maharashtra",
+     "fail": "confirm",
+     "reason": {
+      "en": "Available where your crop and area are notified. Confirm your crop is notified in your district.",
+      "hi": "जहाँ आपकी फसल और क्षेत्र अधिसूचित हों वहाँ उपलब्ध। पुष्टि करें कि आपके जिले में फसल अधिसूचित है।",
+      "mr": "तुमचे पीक व क्षेत्र अधिसूचित असेल तिथे उपलब्ध. तुमच्या जिल्ह्यात पीक अधिसूचित आहे का ते तपासा."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kcc",
+   "level": "central",
+   "verified": true,
+   "name": {
+    "en": "Kisan Credit Card (KCC)",
+    "hi": "किसान क्रेडिट कार्ड (KCC)",
+    "mr": "किसान क्रेडिट कार्ड (KCC)"
+   },
+   "benefit": {
+    "en": "Low-interest crop loan (7%, with 3% prompt-repayment rebate). Collateral-free up to ₹2 lakh.",
+    "hi": "कम ब्याज पर फसल ऋण (7%, समय पर चुकाने पर 3% छूट)। ₹2 लाख तक बिना गारंटी।",
+    "mr": "कमी व्याजाचे पीक कर्ज (७%, वेळेवर परतफेडीस ३% सूट). ₹२ लाखपर्यंत विनातारण."
+   },
+   "eligibility_summary": {
+    "en": "Owner cultivators, tenants, oral lessees and sharecroppers; also SHGs/JLGs.",
+    "hi": "मालिक किसान, काश्तकार, मौखिक पट्टेदार और बटाईदार; SHG/JLG भी।",
+    "mr": "मालक शेतकरी, कुळ, तोंडी भाडेकरू व वाटेकरी; तसेच SHG/JLG."
+   },
+   "documents": {
+    "en": [
+     "One-page KCC application form",
+     "Two passport photos",
+     "Aadhaar card",
+     "Proof of landholding / cultivation"
+    ],
+    "hi": [
+     "एक पेज का KCC आवेदन",
+     "दो पासपोर्ट फोटो",
+     "आधार कार्ड",
+     "भूमि/खेती का प्रमाण"
+    ],
+    "mr": [
+     "एक पानी KCC अर्ज",
+     "दोन पासपोर्ट फोटो",
+     "आधार कार्ड",
+     "जमीन/शेतीचा पुरावा"
+    ]
+   },
+   "apply": {
+    "website": "https://www.pmkisan.gov.in/",
+    "offline": {
+     "en": "Your bank branch, the Kisan Rin Portal, pmkisan.gov.in KCC form, or a CSC.",
+     "hi": "अपनी बैंक शाखा, किसान ऋण पोर्टल, pmkisan.gov.in का KCC फॉर्म या CSC से।",
+     "mr": "तुमची बँक शाखा, किसान ऋण पोर्टल, pmkisan.gov.in वरील KCC अर्ज किंवा CSC मार्फत."
+    }
+   },
+   "status_link": null,
+   "helplines": [
+    "TO_VERIFY"
+   ],
+   "source_url": "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=157771&ModuleId=3",
+   "steps": null,
+   "rules": [
+    {
+     "field": "aadhaar_bank_linked",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "Payment comes only to an Aadhaar-linked bank account. Link it to receive the benefit.",
+      "hi": "भुगतान केवल आधार से जुड़े बैंक खाते में आता है। लाभ पाने के लिए इसे लिंक करें।",
+      "mr": "पैसे फक्त आधार-लिंक बँक खात्यात येतात. लाभ मिळवण्यासाठी ते लिंक करा."
+     }
+    }
+   ]
+  },
+  {
+   "id": "soil_health_card",
+   "level": "central",
+   "verified": true,
+   "name": {
+    "en": "Soil Health Card",
+    "hi": "मृदा स्वास्थ्य कार्ड",
+    "mr": "मृदा आरोग्य पत्रिका"
+   },
+   "benefit": {
+    "en": "Free soil test report showing your field's nutrients, with fertiliser advice; renewed every 2–3 years.",
+    "hi": "मुफ्त मिट्टी जाँच रिपोर्ट, खेत के पोषक तत्व और खाद सलाह; हर 2–3 साल में नई।",
+    "mr": "मोफत माती परीक्षण अहवाल — शेतातील अन्नद्रव्ये व खत सल्ला; दर २–३ वर्षांनी नवीन."
+   },
+   "eligibility_summary": {
+    "en": "Open to all farmers.",
+    "hi": "सभी किसानों के लिए।",
+    "mr": "सर्व शेतकऱ्यांसाठी खुली."
+   },
+   "documents": {
+    "en": [
+     "Aadhaar card",
+     "Soil sample from your field"
+    ],
+    "hi": [
+     "आधार कार्ड",
+     "खेत से मिट्टी का नमूना"
+    ],
+    "mr": [
+     "आधार कार्ड",
+     "शेतातील मातीचा नमुना"
+    ]
+   },
+   "apply": {
+    "website": "https://soilhealth.dac.gov.in/",
+    "offline": {
+     "en": "Register on soilhealth.dac.gov.in, or contact your District Agriculture Officer or Krishi Vigyan Kendra (KVK) for sample collection.",
+     "hi": "soilhealth.dac.gov.in पर पंजीकरण करें, या नमूना लेने के लिए जिला कृषि अधिकारी या KVK से संपर्क करें।",
+     "mr": "soilhealth.dac.gov.in वर नोंदणी करा, किंवा नमुना घेण्यासाठी जिल्हा कृषी अधिकारी किंवा KVK शी संपर्क करा."
+    }
+   },
+   "status_link": "https://soilhealth.dac.gov.in/",
+   "helplines": [
+    "TO_VERIFY"
+   ],
+   "source_url": "https://soilhealth.dac.gov.in/",
+   "steps": null,
+   "rules": []
+  },
+  {
+   "id": "pm_kusum",
+   "level": "central",
+   "verified": true,
+   "name": {
+    "en": "PM-KUSUM (solar pumps)",
+    "hi": "पीएम-कुसुम (सौर पंप)",
+    "mr": "पीएम-कुसुम (सौर पंप)"
+   },
+   "benefit": {
+    "en": "Subsidy for standalone solar agriculture pumps and for solarising existing pumps.",
+    "hi": "स्वतंत्र सौर कृषि पंप और मौजूदा पंपों के सौरीकरण पर सब्सिडी।",
+    "mr": "स्वतंत्र सौर कृषी पंप व विद्यमान पंपांच्या सौरीकरणासाठी अनुदान."
+   },
+   "eligibility_summary": {
+    "en": "Farmers with agricultural land in Maharashtra, applied through the state (MahaDBT / Mahaurja).",
+    "hi": "महाराष्ट्र में कृषि भूमि वाले किसान, राज्य (महाडीबीटी / महाऊर्जा) के माध्यम से।",
+    "mr": "महाराष्ट्रात शेतजमीन असलेले शेतकरी, राज्यामार्फत (महाडीबीटी / महाऊर्जा)."
+   },
+   "documents": {
+    "en": [
+     "7/12 land extract",
+     "8A extract",
+     "Aadhaar card",
+     "Caste certificate (if applicable)"
+    ],
+    "hi": [
+     "7/12 उतारा",
+     "8A उतारा",
+     "आधार कार्ड",
+     "जाति प्रमाणपत्र (यदि लागू)"
+    ],
+    "mr": [
+     "७/१२ उतारा",
+     "८अ उतारा",
+     "आधार कार्ड",
+     "जात प्रमाणपत्र (लागू असल्यास)"
+    ]
+   },
+   "apply": {
+    "website": "https://www.mahadiscom.in/solar_MTSKPY/",
+    "offline": {
+     "en": "Apply on MahaDBT (mahadbt.maharashtra.gov.in) or the MSEDCL solar portal (mahadiscom.in).",
+     "hi": "महाडीबीटी (mahadbt.maharashtra.gov.in) या MSEDCL सौर पोर्टल (mahadiscom.in) पर आवेदन करें।",
+     "mr": "महाडीबीटी (mahadbt.maharashtra.gov.in) किंवा MSEDCL सौर पोर्टल (mahadiscom.in) वर अर्ज करा."
+    }
+   },
+   "status_link": "https://www.mahadiscom.in/solar_MTSKPY/",
+   "helplines": [
+    "1800-233-3435",
+    "1800-212-3435"
+   ],
+   "source_url": "https://energy.maharashtra.gov.in/en/scheme/pm-kusum/",
+   "steps": null,
+   "notes": "TO_VERIFY: Central PM-KUSUM period was up to 31 Mar 2026; confirm current extension/continuation.",
+   "rules": [
+    {
+     "field": "state",
+     "op": "eq",
+     "value": "Maharashtra",
+     "fail": "confirm",
+     "reason": {
+      "en": "This scheme is only for farmers in Maharashtra.",
+      "hi": "यह योजना केवल महाराष्ट्र के किसानों के लिए है।",
+      "mr": "ही योजना फक्त महाराष्ट्रातील शेतकऱ्यांसाठी आहे."
+     }
+    },
+    {
+     "field": "land_record_in_name",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "You need agricultural land to apply. The office will confirm your land record.",
+      "hi": "आवेदन के लिए कृषि भूमि आवश्यक है। कार्यालय आपके भूमि अभिलेख की पुष्टि करेगा।",
+      "mr": "अर्जासाठी शेतजमीन आवश्यक आहे. कार्यालय तुमचा जमीन उतारा तपासेल."
+     }
+    }
+   ]
+  },
+  {
+   "id": "namo_shetkari",
+   "level": "maharashtra",
+   "verified": true,
+   "name": {
+    "en": "Namo Shetkari Mahasanman Nidhi",
+    "hi": "नमो शेतकरी महासम्मान निधि",
+    "mr": "नमो शेतकरी महासन्मान निधी"
+   },
+   "benefit": {
+    "en": "₹6,000 a year from Maharashtra, extra to PM-KISAN, in three ₹2,000 instalments.",
+    "hi": "महाराष्ट्र से सालाना ₹6,000, पीएम-किसान के अतिरिक्त, ₹2,000 की तीन किश्तों में।",
+    "mr": "महाराष्ट्राकडून वर्षाला ₹6,000, पीएम-किसानच्या व्यतिरिक्त, ₹2,000 च्या तीन हप्त्यांत."
+   },
+   "eligibility_summary": {
+    "en": "Maharashtra families who are validated PM-KISAN beneficiaries. No separate application needed.",
+    "hi": "महाराष्ट्र के वे परिवार जो मान्य पीएम-किसान लाभार्थी हैं। अलग आवेदन की ज़रूरत नहीं।",
+    "mr": "पीएम-किसान लाभार्थी म्हणून मान्य झालेली महाराष्ट्रातील कुटुंबे. वेगळा अर्ज लागत नाही."
+   },
+   "documents": {
+    "en": [
+     "Same as PM-KISAN (Aadhaar, Aadhaar-linked bank account, land records)"
+    ],
+    "hi": [
+     "पीएम-किसान जैसा ही (आधार, आधार से जुड़ा बैंक खाता, भूमि अभिलेख)"
+    ],
+    "mr": [
+     "पीएम-किसानप्रमाणेच (आधार, आधार-लिंक बँक खाते, जमीन उतारा)"
+    ]
+   },
+   "apply": {
+    "website": "https://nsmny.mahait.org/",
+    "offline": {
+     "en": "No separate application — validated PM-KISAN beneficiaries in Maharashtra are added automatically.",
+     "hi": "अलग आवेदन नहीं — महाराष्ट्र के मान्य पीएम-किसान लाभार्थी स्वतः जोड़े जाते हैं।",
+     "mr": "वेगळा अर्ज नाही — महाराष्ट्रातील मान्य पीएम-किसान लाभार्थी आपोआप जोडले जातात."
+    }
+   },
+   "status_link": "https://nsmny.mahait.org/Beneficiary_Status/Beneficiary",
+   "helplines": [
+    "TO_VERIFY"
+   ],
+   "source_url": "https://nsmny.mahait.org/",
+   "steps": null,
+   "rules": [
+    {
+     "field": "state",
+     "op": "eq",
+     "value": "Maharashtra",
+     "fail": "exclude",
+     "reason": {
+      "en": "This scheme is only for farmers in Maharashtra.",
+      "hi": "यह योजना केवल महाराष्ट्र के किसानों के लिए है।",
+      "mr": "ही योजना फक्त महाराष्ट्रातील शेतकऱ्यांसाठी आहे."
+     }
+    },
+    {
+     "field": "family_excluded",
+     "op": "falsy",
+     "value": true,
+     "fail": "exclude",
+     "reason": {
+      "en": "A family member is an income-tax payer, government employee or pensioner (₹10,000+/month). Such families are not eligible.",
+      "hi": "परिवार का कोई सदस्य आयकरदाता, सरकारी कर्मचारी या पेंशनभोगी (₹10,000+/माह) है। ऐसे परिवार पात्र नहीं हैं।",
+      "mr": "कुटुंबातील सदस्य आयकरदाता, सरकारी कर्मचारी किंवा निवृत्तिवेतनधारक (₹10,000+/महिना) आहे. अशी कुटुंबे पात्र नाहीत."
+     }
+    },
+    {
+     "field": "land_record_in_name",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "The land (7/12 extract) should be in the farmer family's name. The office will verify this.",
+      "hi": "भूमि (7/12 उतारा) किसान परिवार के नाम होनी चाहिए। कार्यालय इसकी जाँच करेगा।",
+      "mr": "जमीन (७/१२ उतारा) शेतकरी कुटुंबाच्या नावावर हवी. कार्यालय याची पडताळणी करेल."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mahadbt_agri",
+   "level": "maharashtra",
+   "verified": true,
+   "name": {
+    "en": "MahaDBT farmer schemes",
+    "hi": "महाडीबीटी किसान योजनाएँ",
+    "mr": "महाडीबीटी शेतकरी योजना"
+   },
+   "benefit": {
+    "en": "Maharashtra's single window for farm machinery, irrigation, horticulture and other subsidies.",
+    "hi": "कृषि यंत्र, सिंचाई, बागवानी और अन्य सब्सिडी के लिए महाराष्ट्र का एकल पोर्टल।",
+    "mr": "शेती अवजारे, सिंचन, फलोत्पादन व इतर अनुदानांसाठी महाराष्ट्राचे एकच पोर्टल."
+   },
+   "eligibility_summary": {
+    "en": "Farmers in Maharashtra with a Farmer ID (AgriStack) and land records. Specific rules vary by component.",
+    "hi": "महाराष्ट्र के किसान जिनके पास फार्मर आईडी (AgriStack) और भूमि अभिलेख हों। नियम घटक अनुसार बदलते हैं।",
+    "mr": "फार्मर आयडी (AgriStack) व जमीन उतारा असलेले महाराष्ट्रातील शेतकरी. नियम घटकानुसार बदलतात."
+   },
+   "documents": {
+    "en": [
+     "Farmer ID (AgriStack)",
+     "7/12 extract",
+     "8A extract",
+     "Aadhaar card",
+     "Caste certificate (SC/ST, if applicable)"
+    ],
+    "hi": [
+     "फार्मर आईडी (AgriStack)",
+     "7/12 उतारा",
+     "8A उतारा",
+     "आधार कार्ड",
+     "जाति प्रमाणपत्र (SC/ST, यदि लागू)"
+    ],
+    "mr": [
+     "फार्मर आयडी (AgriStack)",
+     "७/१२ उतारा",
+     "८अ उतारा",
+     "आधार कार्ड",
+     "जात प्रमाणपत्र (SC/ST, लागू असल्यास)"
+    ]
+   },
+   "apply": {
+    "website": "https://mahadbt.maharashtra.gov.in/Farmer",
+    "offline": {
+     "en": "Apply on mahadbt.maharashtra.gov.in with your Farmer ID, or get help at a CSC.",
+     "hi": "फार्मर आईडी से mahadbt.maharashtra.gov.in पर आवेदन करें, या CSC पर मदद लें।",
+     "mr": "फार्मर आयडीने mahadbt.maharashtra.gov.in वर अर्ज करा, किंवा CSC वर मदत घ्या."
+    }
+   },
+   "status_link": "https://mahadbt.maharashtra.gov.in/Farmer",
+   "helplines": [
+    "TO_VERIFY"
+   ],
+   "source_url": "https://mahadbt.maharashtra.gov.in/Farmer",
+   "steps": null,
+   "rules": [
+    {
+     "field": "state",
+     "op": "eq",
+     "value": "Maharashtra",
+     "fail": "exclude",
+     "reason": {
+      "en": "This scheme is only for farmers in Maharashtra.",
+      "hi": "यह योजना केवल महाराष्ट्र के किसानों के लिए है।",
+      "mr": "ही योजना फक्त महाराष्ट्रातील शेतकऱ्यांसाठी आहे."
+     }
+    },
+    {
+     "field": "land_record_in_name",
+     "op": "truthy",
+     "value": true,
+     "fail": "confirm",
+     "reason": {
+      "en": "You need agricultural land to apply. The office will confirm your land record.",
+      "hi": "आवेदन के लिए कृषि भूमि आवश्यक है। कार्यालय आपके भूमि अभिलेख की पुष्टि करेगा।",
+      "mr": "अर्जासाठी शेतजमीन आवश्यक आहे. कार्यालय तुमचा जमीन उतारा तपासेल."
+     }
+    }
+   ]
+  }
+ ]
+}

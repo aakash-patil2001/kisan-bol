@@ -1,0 +1,280 @@
+{
+ "_about": "Ordered crop growth stages for the diary. 'core' stages gate progress (a later stage logged before an earlier core stage triggers a confirmation). 'flexible' stages (e.g. pre-sowing irrigation) are allowed out of order. Add more crops by adding keys here; soybean is the detailed reference.",
+ "last_verified": "2026-11-29",
+ "crops": {
+  "soybean": [
+   {
+    "id": "field_preparation",
+    "name": {
+     "en": "Field preparation",
+     "hi": "खेत की तैयारी",
+     "mr": "शेताची मशागत"
+    },
+    "tip": {
+     "en": "Plough and level the field, and remove old crop residue.",
+     "hi": "खेत की जुताई करें, समतल करें और पुरानी फसल के अवशेष हटाएँ।",
+     "mr": "शेताची नांगरणी करा, सपाट करा आणि जुन्या पिकाचे अवशेष काढा."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "sowing",
+    "name": {
+     "en": "Sowing",
+     "hi": "बुवाई",
+     "mr": "पेरणी"
+    },
+    "tip": {
+     "en": "Sow treated, good-quality seed when the soil has enough moisture after good rain.",
+     "hi": "अच्छी बारिश के बाद मिट्टी में पर्याप्त नमी होने पर उपचारित, अच्छे बीज बोएँ।",
+     "mr": "चांगल्या पावसानंतर जमिनीत पुरेसा ओलावा असताना प्रक्रिया केलेले चांगले बियाणे पेरा."
+    },
+    "core": true,
+    "flexible": false
+   },
+   {
+    "id": "germination",
+    "name": {
+     "en": "Germination",
+     "hi": "अंकुरण",
+     "mr": "उगवण"
+    },
+    "tip": {
+     "en": "Seedlings come up in about 5–8 days. Check for even plant stand and gaps.",
+     "hi": "करीब 5–8 दिनों में अंकुर निकलते हैं। समान उगाव और खाली जगह देखें।",
+     "mr": "साधारण ५–८ दिवसांत रोपे उगवतात. एकसारखी उगवण व रिकाम्या जागा तपासा."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "irrigation",
+    "name": {
+     "en": "Watering",
+     "hi": "सिंचाई",
+     "mr": "पाणी देणे"
+    },
+    "tip": {
+     "en": "Give water during dry spells, especially at flowering and pod filling.",
+     "hi": "सूखे दौर में पानी दें, खासकर फूल और फली भरने के समय।",
+     "mr": "कोरड्या काळात पाणी द्या, विशेषतः फुलोरा व शेंगा भरताना."
+    },
+    "core": false,
+    "flexible": true
+   },
+   {
+    "id": "weeding",
+    "name": {
+     "en": "Weeding",
+     "hi": "निराई-गुड़ाई",
+     "mr": "खुरपणी"
+    },
+    "tip": {
+     "en": "Remove weeds early so the young crop gets light, water and nutrients.",
+     "hi": "खरपतवार जल्दी हटाएँ ताकि छोटी फसल को रोशनी, पानी और पोषण मिले।",
+     "mr": "तण लवकर काढा म्हणजे लहान पिकाला प्रकाश, पाणी व अन्नद्रव्ये मिळतील."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "fertilizer",
+    "name": {
+     "en": "Fertiliser application",
+     "hi": "खाद डालना",
+     "mr": "खत देणे"
+    },
+    "tip": {
+     "en": "Apply fertiliser as advised by your soil test or local agri officer.",
+     "hi": "मिट्टी जाँच या स्थानीय कृषि अधिकारी की सलाह अनुसार खाद डालें।",
+     "mr": "माती परीक्षण किंवा स्थानिक कृषी अधिकाऱ्यांच्या सल्ल्यानुसार खत द्या."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "spraying",
+    "name": {
+     "en": "Pest / disease spraying",
+     "hi": "कीट/रोग छिड़काव",
+     "mr": "कीड/रोग फवारणी"
+    },
+    "tip": {
+     "en": "Walk the field weekly; spray only when pests cross the advised level.",
+     "hi": "हर हफ्ते खेत देखें; कीट तय सीमा से ऊपर हों तभी छिड़काव करें।",
+     "mr": "दर आठवड्याला शेत पाहा; किडी ठरलेल्या पातळीपेक्षा जास्त असतील तेव्हाच फवारणी करा."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "flowering",
+    "name": {
+     "en": "Flowering",
+     "hi": "फूल आना",
+     "mr": "फुलोरा"
+    },
+    "tip": {
+     "en": "Flowers appear around 35–45 days. Keep the crop free of water stress now.",
+     "hi": "करीब 35–45 दिन में फूल आते हैं। इस समय पानी की कमी न होने दें।",
+     "mr": "साधारण ३५–४५ दिवसांत फुले येतात. या वेळी पाण्याचा ताण पडू देऊ नका."
+    },
+    "core": true,
+    "flexible": false
+   },
+   {
+    "id": "pod_formation",
+    "name": {
+     "en": "Pod formation",
+     "hi": "फली बनना",
+     "mr": "शेंगा धरणे"
+    },
+    "tip": {
+     "en": "Pods form and fill. Watch for pod borers and keep moisture steady.",
+     "hi": "फलियाँ बनती और भरती हैं। फली छेदक कीट देखें और नमी बनाए रखें।",
+     "mr": "शेंगा धरतात व भरतात. शेंगा पोखरणाऱ्या अळीकडे लक्ष द्या व ओलावा टिकवा."
+    },
+    "core": true,
+    "flexible": false
+   },
+   {
+    "id": "harvest",
+    "name": {
+     "en": "Harvest",
+     "hi": "कटाई",
+     "mr": "काढणी"
+    },
+    "tip": {
+     "en": "Harvest when pods are mature and dry; store produce in a dry place.",
+     "hi": "फलियाँ पक कर सूख जाएँ तब कटाई करें; उपज सूखी जगह रखें।",
+     "mr": "शेंगा पक्व व कोरड्या झाल्यावर काढणी करा; माल कोरड्या जागी साठवा."
+    },
+    "core": true,
+    "flexible": false
+   },
+   {
+    "id": "selling",
+    "name": {
+     "en": "Selling",
+     "hi": "बिक्री",
+     "mr": "विक्री"
+    },
+    "tip": {
+     "en": "Check mandi prices and the MSP before you sell.",
+     "hi": "बेचने से पहले मंडी भाव और एमएसपी देखें।",
+     "mr": "विकण्यापूर्वी बाजार भाव आणि हमीभाव तपासा."
+    },
+    "core": false,
+    "flexible": false
+   }
+  ],
+  "default": [
+   {
+    "id": "field_preparation",
+    "name": {
+     "en": "Field preparation",
+     "hi": "खेत की तैयारी",
+     "mr": "शेताची मशागत"
+    },
+    "tip": {
+     "en": "Plough and level the field, and remove old crop residue.",
+     "hi": "खेत की जुताई करें, समतल करें और पुरानी फसल के अवशेष हटाएँ।",
+     "mr": "शेताची नांगरणी करा, सपाट करा आणि जुन्या पिकाचे अवशेष काढा."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "sowing",
+    "name": {
+     "en": "Sowing",
+     "hi": "बुवाई",
+     "mr": "पेरणी"
+    },
+    "tip": {
+     "en": "Sow treated, good-quality seed when the soil has enough moisture after good rain.",
+     "hi": "अच्छी बारिश के बाद मिट्टी में पर्याप्त नमी होने पर उपचारित, अच्छे बीज बोएँ।",
+     "mr": "चांगल्या पावसानंतर जमिनीत पुरेसा ओलावा असताना प्रक्रिया केलेले चांगले बियाणे पेरा."
+    },
+    "core": true,
+    "flexible": false
+   },
+   {
+    "id": "fertilizer",
+    "name": {
+     "en": "Fertiliser application",
+     "hi": "खाद डालना",
+     "mr": "खत देणे"
+    },
+    "tip": {
+     "en": "Apply fertiliser as advised by your soil test or local agri officer.",
+     "hi": "मिट्टी जाँच या स्थानीय कृषि अधिकारी की सलाह अनुसार खाद डालें।",
+     "mr": "माती परीक्षण किंवा स्थानिक कृषी अधिकाऱ्यांच्या सल्ल्यानुसार खत द्या."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "weeding",
+    "name": {
+     "en": "Weeding",
+     "hi": "निराई-गुड़ाई",
+     "mr": "खुरपणी"
+    },
+    "tip": {
+     "en": "Remove weeds early so the young crop gets light, water and nutrients.",
+     "hi": "खरपतवार जल्दी हटाएँ ताकि छोटी फसल को रोशनी, पानी और पोषण मिले।",
+     "mr": "तण लवकर काढा म्हणजे लहान पिकाला प्रकाश, पाणी व अन्नद्रव्ये मिळतील."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "irrigation",
+    "name": {
+     "en": "Watering",
+     "hi": "सिंचाई",
+     "mr": "पाणी देणे"
+    },
+    "tip": {
+     "en": "Give water during dry spells, especially at flowering and pod filling.",
+     "hi": "सूखे दौर में पानी दें, खासकर फूल और फली भरने के समय।",
+     "mr": "कोरड्या काळात पाणी द्या, विशेषतः फुलोरा व शेंगा भरताना."
+    },
+    "core": false,
+    "flexible": true
+   },
+   {
+    "id": "spraying",
+    "name": {
+     "en": "Pest / disease spraying",
+     "hi": "कीट/रोग छिड़काव",
+     "mr": "कीड/रोग फवारणी"
+    },
+    "tip": {
+     "en": "Walk the field weekly; spray only when pests cross the advised level.",
+     "hi": "हर हफ्ते खेत देखें; कीट तय सीमा से ऊपर हों तभी छिड़काव करें।",
+     "mr": "दर आठवड्याला शेत पाहा; किडी ठरलेल्या पातळीपेक्षा जास्त असतील तेव्हाच फवारणी करा."
+    },
+    "core": false,
+    "flexible": false
+   },
+   {
+    "id": "harvest",
+    "name": {
+     "en": "Harvest",
+     "hi": "कटाई",
+     "mr": "काढणी"
+    },
+    "tip": {
+     "en": "Harvest when pods are mature and dry; store produce in a dry place.",
+     "hi": "फलियाँ पक कर सूख जाएँ तब कटाई करें; उपज सूखी जगह रखें।",
+     "mr": "शेंगा पक्व व कोरड्या झाल्यावर काढणी करा; माल कोरड्या जागी साठवा."
+    },
+    "core": true,
+    "flexible": false
+   }
+  ]
+ }
+}

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Settings2, LogOut, Check } from "lucide-react";
+import { ArrowLeft, Settings2, LogOut, Check, History } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Loader";
 import { useApp } from "@/context/AppContext";
@@ -49,6 +49,15 @@ export const Settings = () => {
               <p className="text-[#4A5850]">{[farmer.village, farmer.taluka, farmer.district].filter(Boolean).join(", ")}</p>
               <p className="text-[#4A5850]">+91 {farmer.phone}</p>
             </div>
+            <button
+              onClick={() => {
+                nav("/last-season");
+              }}
+              data-testid="settings-last-season-button"
+              className={`kb-press mt-4 flex w-full items-center gap-2 rounded-full border border-[#E0D7C6] bg-white px-4 py-3 font-semibold text-[var(--kb-forest)] ${farmer.step === "dashboard" ? "" : "hidden"}`}
+            >
+              <History className="w-4 h-4" /> {t("lsNavTitle")}
+            </button>
             <button
               onClick={() => {
                 nav("/");

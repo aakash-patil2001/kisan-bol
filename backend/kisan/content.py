@@ -124,6 +124,14 @@ CROP_LIFECYCLE = {c: LIFECYCLE for c in CROPS}
 SCHEME_STATUSES = ["interested", "checking_eligibility", "documents_pending", "documents_submitted",
                    "application_submitted", "awaiting_response", "approved", "rejected"]
 
+# ---- Last-season onboarding option keys (display text lives in frontend i18n) ----
+LAST_SEASON_PROBLEMS = ["low_rainfall", "excess_rain_flood", "pests", "disease", "bad_seeds",
+                        "fertilizer_shortage", "labour_shortage", "low_price", "no_buyer",
+                        "loan_money", "other"]
+LAST_SEASON_BUYERS = ["apmc", "private_trader", "commission_agent", "fpo", "enam",
+                      "direct_consumer", "msp_procurement", "not_sold"]
+LAST_SEASON_PAYMENT = ["paid_full", "delayed", "partly", "not_paid"]
+
 _DOCS = {
     "en": ["Aadhaar card", "7/12 land extract", "Bank passbook"],
     "hi": ["आधार कार्ड", "7/12 भूमि उतारा", "बैंक पासबुक"],

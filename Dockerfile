@@ -25,7 +25,9 @@ CMD ["nginx", "-g", "daemon off;"]
 # ---------- 3. backend: FastAPI ----------
 FROM python:3.11-slim AS backend
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PIP_DEFAULT_TIMEOUT=60 \
+    PIP_RETRIES=5
 WORKDIR /app/backend
 COPY backend/requirements.runtime.txt ./
 RUN pip install --no-cache-dir -r requirements.runtime.txt

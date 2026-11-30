@@ -1,4 +1,4 @@
-# One command:  docker compose up --build   ->  http://localhost:3000
+# Start with:  bash .devcontainer/start.sh   ->  http://localhost:3000
 # No .env file and no API keys are required. Optional values are read from your shell
 # or from a root .env file if you create one (see .env.example).
 name: kisan-bol
@@ -52,3 +52,8 @@ services:
 
 volumes:
   mongo-data:
+
+networks:
+  default:
+    driver_opts:
+      com.docker.network.driver.mtu: "1400"

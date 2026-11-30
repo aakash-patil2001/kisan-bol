@@ -1,0 +1,10 @@
+# Minimal runtime dependencies (used by the Docker image).
+# requirements.txt also contains dev/test tooling used by the Emergent preview environment.
+fastapi==0.110.1
+uvicorn==0.25.0
+starlette==0.37.2
+pydantic==2.14.4
+python-dotenv==1.2.4
+motor==3.7.1
+pymongo==4.18.2
+httpx==0.28.1

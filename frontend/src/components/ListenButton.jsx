@@ -14,7 +14,7 @@ export const ListenButton = ({ text, testid = "tts-listen-button", dark }) => {
   useEffect(() => () => audioRef.current?.pause(), []);
 
   const fail = (reason) => {
-    toast(t(reason === "credits" ? "voiceCredits" : "voiceUnavailable"));
+    toast(t(reason === "credits" ? "voiceCredits" : reason === "not_configured" ? "voiceKeyMissing" : "voiceUnavailable"));
     setState("idle");
   };
 

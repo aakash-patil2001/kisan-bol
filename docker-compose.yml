@@ -1,0 +1,54 @@
+# One command:  docker compose up --build   ->  http://localhost:3000
+# No .env file and no API keys are required. Optional values are read from your shell
+# or from a root .env file if you create one (see .env.example).
+name: kisan-bol
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    # not published to the host; only reachable by the backend on the compose network
+
+  backend:
+    build:
+      context: .
+      target: backend
+    restart: unless-stopped
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME:-kisan_bol}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}          # optional: read-aloud is off without it
+      WEATHER_PROVIDER: ${WEATHER_PROVIDER:-demo}  # demo forecast until a real source is added
+      DIAGNOSIS_PROVIDER: ${DIAGNOSIS_PROVIDER:-demo}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/api/')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      target: web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

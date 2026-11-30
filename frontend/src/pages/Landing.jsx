@@ -9,7 +9,7 @@ const CTA = ["Get Started", "शुरू करें", "सुरुवात 
 const TAGLINES = [
   { text: "When the farmer speaks, the farmer grows.", lang: "en" },
   { text: "बोलेगा किसान, तो बढ़ेगा किसान।", lang: "hi" },
-  { text: "बोलेल शेतकरी, प्रगती शेतकरी करेल।", lang: "mr" },
+  { text: "बोलेल शेतकरी, प्रगती करेल शेतकरी।", lang: "mr" },
 ];
 const SLIDES = ["/images/plough.jpg", "/images/hero.jpg", "/images/women-farmers.jpg"];
 const BENEFITS = [

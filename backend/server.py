@@ -21,8 +21,9 @@ load_dotenv(ROOT_DIR / ".env")
 
 from kisan import content, data, eligibility, geo, learn, nlp, recommend, tts, weather, diagnosis  # noqa: E402
 
-client = AsyncIOMotorClient(os.environ["MONGO_URL"])
-db = client[os.environ["DB_NAME"]]
+# Defaults let the app boot with no .env (e.g. `docker compose up`); real values always win.
+client = AsyncIOMotorClient(os.environ.get("MONGO_URL", "mongodb://localhost:27017"))
+db = client[os.environ.get("DB_NAME", "kisan_bol")]
 
 INDEXES: dict[str, list[IndexModel]] = {
     "farmers": [IndexModel([("id", ASCENDING)], name="id", unique=True),
@@ -440,6 +441,14 @@ async def run_eligibility(fid: str, body: EligibilityIn):
 
 
 # ---------- Help & Contacts ----------
+@api.get("/status")
+async def feature_status():
+    """Which optional integrations are configured. Missing keys => demo/off, never a crash."""
+    return {"tts": {"configured": bool(os.environ.get("SARVAM_API_KEY")), "key": "SARVAM_API_KEY"},
+            "weather": {"provider": os.environ.get("WEATHER_PROVIDER", "demo")},
+            "diagnosis": {"provider": os.environ.get("DIAGNOSIS_PROVIDER", "demo")}}
+
+
 @api.get("/contacts")
 async def list_contacts(district: Optional[str] = None):
     return data.contacts(district)

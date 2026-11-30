@@ -5,6 +5,8 @@ import { AppShell } from "@/components/AppShell";
 import { ListenButton } from "@/components/ListenButton";
 import { DiaryCard } from "@/components/DiaryCard";
 import { ProgressCard } from "@/components/ProgressCard";
+import { WeatherAlertBanner, WeatherCard } from "@/components/Weather";
+import { getForecast } from "@/lib/weather";
 import { useApp } from "@/context/AppContext";
 import { api } from "@/lib/api";
 import { pick, inr } from "@/lib/i18n";
@@ -105,12 +107,18 @@ export default function Dashboard() {
   const { t, lang, farmer } = useApp();
   const [entries, setEntries] = useState([]);
   const [progress, setProgress] = useState(null);
+  const [weather, setWeather] = useState(null);
+  const [weatherError, setWeatherError] = useState(false);
   const base = `/farmers/${farmer.id}`;
 
   const loadDiary = useCallback(() => {
     api.get(`${base}/diary`).then((r) => setEntries(r.data));
     api.get(`${base}/progress`).then((r) => setProgress(r.data));
-  }, [base]);
+    // alert depends on the current diary stage, so refresh it with the diary
+    getForecast(farmer.id)
+      .then((w) => { setWeather(w); setWeatherError(false); })
+      .catch(() => setWeatherError(true));
+  }, [base, farmer.id]);
 
   useEffect(() => {
     loadDiary();
@@ -120,7 +128,8 @@ export default function Dashboard() {
   const today = new Date().toLocaleDateString(LOCALE[lang], { weekday: "long", day: "numeric", month: "long" });
   return (
     <AppShell testid="dashboard-page">
-      <section className="grid lg:grid-cols-[1.35fr_1fr] gap-5 lg:gap-8 items-end mt-2">
+      <WeatherAlertBanner weather={weather} error={weatherError} />
+      <section className="mt-6 grid lg:grid-cols-[1.35fr_1fr] gap-5 lg:gap-8 items-end">
         <div className="kb-rise">
           <p className="kb-eyebrow text-[var(--kb-ochre)]" data-testid="dashboard-date">{today}</p>
           <h1 className="mt-2 font-display text-4xl sm:text-5xl text-[var(--kb-forest)] leading-[1.08]" data-testid="dashboard-greeting">{greeting}</h1>
@@ -135,6 +144,7 @@ export default function Dashboard() {
       <section className="mt-8 grid lg:grid-cols-[1.35fr_1fr] gap-6 lg:gap-8 items-start">
         <DiaryCard entries={entries} onAdded={loadDiary} />
         <div className="grid gap-6">
+          <WeatherCard weather={weather} />
           <ProgressCard progress={progress} />
           <LastSeasonCard />
           <LearnTeaser />

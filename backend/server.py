@@ -19,7 +19,7 @@ from starlette.middleware.cors import CORSMiddleware
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from kisan import content, data, eligibility, geo, learn, nlp, recommend, tts  # noqa: E402
+from kisan import content, data, eligibility, geo, learn, nlp, recommend, tts, weather  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
@@ -339,6 +339,10 @@ async def add_diary(fid: str, body: DiaryIn):
 @api.get("/farmers/{fid}/progress")
 async def progress(fid: str):
     farmer = await get_active_farmer(fid)
+    return await _progress(fid, farmer)
+
+
+async def _progress(fid: str, farmer: dict) -> dict:
     crop = farmer.get("selected_crop")
     order = [s["id"] for s in data.crop_stages(crop)]
     entries = await db.diary_entries.find({"farmer_id": fid, "crop": crop, "stage": {"$ne": None}}, NO_ID).to_list(1000)
@@ -350,6 +354,16 @@ async def progress(fid: str):
     return {"crop": crop, "illustrative": True, "stages": order, "completed": completed, "current": current,
             "next": upcoming[0] if upcoming else None, "upcoming": upcoming,
             "percent": round(100 * len(completed) / len(order))}
+
+
+# ---------- weather (demo provider; see kisan/weather.py to plug in IMD) ----------
+@api.get("/farmers/{fid}/weather")
+async def farmer_weather(fid: str):
+    farmer = await get_active_farmer(fid)
+    location = {k: farmer.get(k) for k in ("village", "taluka", "district", "state")}
+    forecast = weather.get_forecast(location)
+    current = (await _progress(fid, farmer))["current"]
+    return {"forecast": forecast, "alert": weather.rain_alert(forecast, current)}
 
 
 # ---------- schemes ----------

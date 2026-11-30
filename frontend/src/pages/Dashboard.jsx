@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Droplets, MapPin, RefreshCw, Ruler, CalendarRange, History, PlusCircle } from "lucide-react";
+import { ArrowUpRight, Camera, Droplets, MapPin, RefreshCw, Ruler, CalendarRange, History, PlusCircle } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ListenButton } from "@/components/ListenButton";
 import { DiaryCard } from "@/components/DiaryCard";
@@ -86,6 +86,23 @@ const LastSeasonCard = () => {
   );
 };
 
+const CheckCropCta = () => {
+  const { t } = useApp();
+  return (
+    <Link to="/check" data-testid="home-check-crop-button"
+      className="kb-press group flex items-center gap-4 rounded-[22px] bg-[var(--kb-forest)] text-[var(--kb-cream)] p-4 sm:p-5 shadow-[0_24px_50px_-28px_rgba(27,59,43,0.7)]">
+      <span className="grid place-items-center w-14 h-14 shrink-0 rounded-full bg-[var(--kb-wheat)] text-[var(--kb-forest)]">
+        <Camera className="w-7 h-7" />
+      </span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-display text-2xl leading-tight">{t("dgCta")}</span>
+        <span className="block mt-0.5 text-base text-[var(--kb-cream)]/80">{t("dgCtaSub")}</span>
+      </span>
+      <ArrowUpRight className="w-6 h-6 text-[var(--kb-wheat)] group-hover:translate-x-0.5 transition-transform" />
+    </Link>
+  );
+};
+
 const LearnTeaser = () => {
   const { t } = useApp();
   return (
@@ -141,6 +158,7 @@ export default function Dashboard() {
         </div>
         <CropCard />
       </section>
+      <div className="mt-6"><CheckCropCta /></div>
       <section className="mt-8 grid lg:grid-cols-[1.35fr_1fr] gap-6 lg:gap-8 items-start">
         <DiaryCard entries={entries} onAdded={loadDiary} />
         <div className="grid gap-6">

@@ -91,3 +91,30 @@ def msp_for(crop: str) -> dict | None:
         "season_id": best["season_id"],
         "source_url": best["source_url"],
     }
+
+
+# ---------- Help & Contacts (single source of every phone number) ----------
+@lru_cache(maxsize=1)
+def _contacts_file() -> dict:
+    with open(DATA_DIR / "contacts.json", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def contacts(district: str | None = None, ids: list[str] | None = None) -> list[dict]:
+    """Contacts resolved for a district. phone 'TO_VERIFY' => phone_verified False (UI must not dial)."""
+    district_label = district or ""
+    out = []
+    for c in _contacts_file()["contacts"]:
+        if ids is not None and c["id"] not in ids:
+            continue
+        override = (c.get("district_overrides") or {}).get(district or "", {})
+        phone = override.get("phone", c.get("phone"))
+        name = {k: v.replace("{district}", district_label).rstrip(", ").strip() for k, v in c["name"].items()}
+        out.append({"id": c["id"], "kind": c["kind"], "name": name, "role": c["role"],
+                    "phone": None if phone in (None, "TO_VERIFY") else phone,
+                    "phone_verified": phone not in (None, "TO_VERIFY"),
+                    "url": override.get("url", c.get("url")), "url_label": c.get("url_label"),
+                    "source_url": c.get("source_url")})
+    if ids is not None:
+        out.sort(key=lambda c: ids.index(c["id"]))
+    return out

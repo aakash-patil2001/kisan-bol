@@ -1,0 +1,58 @@
+{
+ "_note": "Help & Contacts. The ONLY place phone numbers live. Never invent a number: use \"TO_VERIFY\" until confirmed from an official source. district_overrides lets each district carry its own number.",
+ "last_verified": "2026-11-30",
+ "contacts": [
+  {
+   "id": "kvk",
+   "kind": "district",
+   "name": {"en": "Krishi Vigyan Kendra (KVK), {district}", "hi": "कृषि विज्ञान केंद्र (KVK), {district}", "mr": "कृषी विज्ञान केंद्र (KVK), {district}"},
+   "role": {"en": "Free field visit advice, disease identification, soil testing guidance.",
+            "hi": "मुफ़्त खेत-भ्रमण सलाह, रोग की पहचान, मिट्टी जाँच में मार्गदर्शन।",
+            "mr": "मोफत शेत-भेट सल्ला, रोगाची ओळख, माती परीक्षणाबाबत मार्गदर्शन."},
+   "phone": "TO_VERIFY",
+   "url": "https://kvk.icar.gov.in/",
+   "url_label": "directory",
+   "source_url": "https://kvk.icar.gov.in/",
+   "district_overrides": {
+    "Nashik": {"phone": "TO_VERIFY"}
+   }
+  },
+  {
+   "id": "kisan_call_centre",
+   "kind": "national",
+   "name": {"en": "Kisan Call Centre", "hi": "किसान कॉल सेंटर", "mr": "किसान कॉल सेंटर"},
+   "role": {"en": "Toll-free. Talk to an agriculture expert about crop diseases and pests in your language.",
+            "hi": "टोल-फ्री। अपनी भाषा में फसल रोग और कीटों के बारे में कृषि विशेषज्ञ से बात करें।",
+            "mr": "टोल-फ्री. तुमच्या भाषेत पीक रोग व किडींबद्दल कृषी तज्ञांशी बोला."},
+   "phone": "1800-180-1551",
+   "url": null,
+   "source_url": null
+  },
+  {
+   "id": "taluka_agri_officer",
+   "kind": "district",
+   "name": {"en": "Taluka Agriculture Officer / Krishi Sahayak", "hi": "तालुका कृषि अधिकारी / कृषि सहायक", "mr": "तालुका कृषी अधिकारी / कृषी सहाय्यक"},
+   "role": {"en": "Field inspection, advice on approved pesticides, crop-loss support.",
+            "hi": "खेत का निरीक्षण, मान्य कीटनाशकों पर सलाह, फसल नुकसान में मदद।",
+            "mr": "शेत पाहणी, मान्यताप्राप्त कीटकनाशकांबाबत सल्ला, पीक नुकसानीत मदत."},
+   "phone": "TO_VERIFY",
+   "url": null,
+   "source_url": null,
+   "district_overrides": {
+    "Nashik": {"phone": "TO_VERIFY"}
+   }
+  },
+  {
+   "id": "pmfby",
+   "kind": "national",
+   "name": {"en": "PM Fasal Bima Yojana – crop loss helpline", "hi": "प्रधानमंत्री फसल बीमा योजना – फसल नुकसान हेल्पलाइन", "mr": "प्रधानमंत्री पीक विमा योजना – पीक नुकसान हेल्पलाइन"},
+   "role": {"en": "If the crop is badly damaged and insured: report crop loss under PM Fasal Bima Yojana within the reporting window.",
+            "hi": "अगर फसल को भारी नुकसान हुआ है और बीमा है: तय समय के अंदर प्रधानमंत्री फसल बीमा योजना में फसल नुकसान की सूचना दें।",
+            "mr": "पिकाचे मोठे नुकसान झाले असेल आणि विमा असेल: ठरलेल्या मुदतीत प्रधानमंत्री पीक विमा योजनेत नुकसानीची सूचना द्या."},
+   "phone": "14447",
+   "url": "https://pmfby.gov.in/",
+   "url_label": "website",
+   "source_url": "https://pmfby.gov.in/"
+  }
+ ]
+}

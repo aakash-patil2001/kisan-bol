@@ -134,3 +134,8 @@
     .kb-rise, .kb-fade, .kb-wave span { animation: none !important; }
     .kb-press { transition: none; }
 }
+
+/* photo diagnosis: scanning line while "Checking your photo…" */
+@keyframes kb-scan-move { 0% { top: 0; } 50% { top: calc(100% - 4px); } 100% { top: 0; } }
+.kb-scan { top: 0; animation: kb-scan-move 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .kb-scan { animation: none; } }

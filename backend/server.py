@@ -19,7 +19,7 @@ from starlette.middleware.cors import CORSMiddleware
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
-from kisan import content, data, eligibility, geo, learn, nlp, recommend, tts, weather  # noqa: E402
+from kisan import content, data, eligibility, geo, learn, nlp, recommend, tts, weather, diagnosis  # noqa: E402
 
 client = AsyncIOMotorClient(os.environ["MONGO_URL"])
 db = client[os.environ["DB_NAME"]]
@@ -29,6 +29,7 @@ INDEXES: dict[str, list[IndexModel]] = {
                 IndexModel([("phone", ASCENDING)], name="phone", unique=True)],
     "diary_entries": [IndexModel([("farmer_id", ASCENDING), ("date", ASCENDING)], name="farmer_date")],
     "scheme_tracks": [IndexModel([("farmer_id", ASCENDING), ("scheme_id", ASCENDING)], name="farmer_scheme", unique=True)],
+    "diagnoses": [IndexModel([("farmer_id", ASCENDING), ("created_at", ASCENDING)], name="farmer_created")],
 }
 
 
@@ -133,6 +134,17 @@ class EligibilityIn(BaseModel):
 
 class TTSIn(BaseModel):
     text: str = Field(min_length=1, max_length=2500)
+    language: Lang
+
+
+IMAGE_RE = re.compile(r"^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$")
+
+
+class DiagnosisIn(BaseModel):
+    image: str = Field(max_length=3_000_000)            # compressed data URL (client resizes to ~1280px)
+    thumb: Optional[str] = Field(default=None, max_length=200_000)
+    category: Literal["crop_leaf", "soil", "insect", "not_sure"]
+    question: Optional[str] = Field(default=None, max_length=1000)
     language: Lang
 
 
@@ -425,6 +437,72 @@ async def run_eligibility(fid: str, body: EligibilityIn):
     profile = body.model_dump()
     await db.farmers.update_one({"id": fid}, {"$set": {"eligibility": profile, "updated_at": now()}})
     return {"profile": profile, "groups": eligibility.evaluate_all(profile)}
+
+
+# ---------- Help & Contacts ----------
+@api.get("/contacts")
+async def list_contacts(district: Optional[str] = None):
+    return data.contacts(district)
+
+
+# ---------- photo diagnosis (demo provider; see kisan/diagnosis.py to plug in a vision model) ----------
+LIST_FIELDS = {"_id": 0, "image": 0}
+
+
+def _with_contacts(doc: dict, district: str | None) -> dict:
+    doc["contacts"] = data.contacts(district, doc["result"].get("contacts") or [])
+    return doc
+
+
+@api.post("/farmers/{fid}/diagnoses")
+async def create_diagnosis(fid: str, body: DiagnosisIn):
+    farmer = await get_active_farmer(fid)
+    if not IMAGE_RE.match(body.image) or (body.thumb and not IMAGE_RE.match(body.thumb)):
+        raise HTTPException(422, "invalid_image")
+    crop = farmer.get("selected_crop")
+    stage = (await _progress(fid, farmer))["current"]
+    question = (body.question or "").strip() or None
+    result = diagnosis.analyze_image(body.image, body.category, crop, stage, question, body.language)
+    doc = {"id": str(uuid.uuid4()), "farmer_id": fid, "image": body.image, "thumb": body.thumb or body.image,
+           "category": body.category, "question": question, "crop": crop, "stage": stage,
+           "language": body.language, "result": result, "diary_entry_id": None, "created_at": now()}
+    await db.diagnoses.insert_one(dict(doc))
+    return _with_contacts(doc, farmer.get("district"))
+
+
+@api.get("/farmers/{fid}/diagnoses")
+async def list_diagnoses(fid: str):
+    await get_active_farmer(fid)
+    return await db.diagnoses.find({"farmer_id": fid}, LIST_FIELDS).sort("created_at", -1).to_list(200)
+
+
+@api.get("/farmers/{fid}/diagnoses/{did}")
+async def read_diagnosis(fid: str, did: str):
+    farmer = await get_active_farmer(fid)
+    doc = await db.diagnoses.find_one({"id": did, "farmer_id": fid}, NO_ID)
+    if not doc:
+        raise HTTPException(404, "diagnosis_not_found")
+    return _with_contacts(doc, farmer.get("district"))
+
+
+@api.post("/farmers/{fid}/diagnoses/{did}/diary")
+async def diagnosis_to_diary(fid: str, did: str):
+    farmer = await get_active_farmer(fid)
+    doc = await db.diagnoses.find_one({"id": did, "farmer_id": fid}, NO_ID)
+    if not doc:
+        raise HTTPException(404, "diagnosis_not_found")
+    if doc.get("diary_entry_id"):  # idempotent
+        entry = await db.diary_entries.find_one({"id": doc["diary_entry_id"]}, NO_ID)
+        if entry:
+            return {"status": "exists", "entry": entry}
+    note = doc["result"].get("diary_note") or {}
+    lang = farmer.get("language") or doc.get("language") or "en"
+    entry = {"id": str(uuid.uuid4()), "farmer_id": fid, "text": note.get(lang) or note.get("en") or "Photo checked",
+             "activity": "photo_check", "stage": None, "crop": farmer.get("selected_crop"),
+             "date": datetime.now(timezone.utc).date().isoformat(), "created_at": now(), "diagnosis_id": did}
+    await db.diary_entries.insert_one(dict(entry))
+    await db.diagnoses.update_one({"id": did}, {"$set": {"diary_entry_id": entry["id"]}})
+    return {"status": "saved", "entry": entry}
 
 
 # ---------- TTS ----------

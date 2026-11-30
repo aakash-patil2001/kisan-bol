@@ -1,0 +1,59 @@
+{
+ "_note": "DEMO diagnosis content returned by MockDiagnosisProvider for every photo. Never contains chemical names or doses; those are always routed to KVK / agriculture officer.",
+ "status": "ok",
+ "issue": {
+  "en": "Fungal leaf spot disease (looks like Frogeye Leaf Spot of soybean)",
+  "hi": "फफूंद से होने वाला पत्ती धब्बा रोग (सोयाबीन के 'फ्रॉगआई लीफ स्पॉट' / मेंढक-आँख धब्बा जैसा दिखता है)",
+  "mr": "बुरशीमुळे होणारा पानांवरील ठिपक्यांचा रोग (सोयाबीनवरील 'फ्रॉगआय लीफ स्पॉट' / बेडूक-डोळा ठिपक्यांसारखा दिसतो)"
+ },
+ "confidence": "medium",
+ "why": [
+  {"en": "It is caused by a fungus that spreads in warm, humid weather and after repeated rain.",
+   "hi": "यह एक फफूंद से होता है, जो गर्म और नमी वाले मौसम में और बार-बार बारिश के बाद फैलती है।",
+   "mr": "हा रोग एका बुरशीमुळे होतो. उबदार, दमट हवामानात आणि पुन्हा पुन्हा पाऊस पडल्यानंतर तो पसरतो."},
+  {"en": "The fungus survives on infected crop leftovers in the field and can come from infected seed.",
+   "hi": "यह फफूंद खेत में पड़े रोगी फसल के अवशेषों पर जीवित रहती है और रोगी बीज से भी आ सकती है।",
+   "mr": "ही बुरशी शेतात राहिलेल्या रोगट पिकाच्या अवशेषांवर जिवंत राहते आणि रोगट बियाण्यातूनही येऊ शकते."},
+  {"en": "Growing soybean in the same field every year increases the risk.",
+   "hi": "हर साल एक ही खेत में सोयाबीन बोने से खतरा बढ़ता है।",
+   "mr": "दरवर्षी एकाच शेतात सोयाबीन घेतल्याने धोका वाढतो."}
+ ],
+ "do_now": [
+  {"en": "Walk through the field and check how many plants have these spots. Note it in your crop diary.",
+   "hi": "खेत में घूमकर देखें कि कितने पौधों पर ये धब्बे हैं। इसे अपनी फसल डायरी में लिखें।",
+   "mr": "शेतात फिरून पाहा किती रोपांवर असे ठिपके आहेत. हे तुमच्या पीक डायरीत नोंदवा."},
+  {"en": "If only a few lower leaves have spots, remove and destroy those leaves away from the field.",
+   "hi": "अगर सिर्फ नीचे की कुछ पत्तियों पर धब्बे हैं, तो उन पत्तियों को तोड़कर खेत से दूर नष्ट कर दें।",
+   "mr": "फक्त खालच्या काही पानांवर ठिपके असतील, तर ती पाने काढून शेतापासून दूर नष्ट करा."},
+  {"en": "If spots are spreading to upper leaves or many plants, contact your KVK or agriculture officer. They will tell you whether a fungicide is needed, which one is approved, and the right dose.",
+   "hi": "अगर धब्बे ऊपर की पत्तियों या कई पौधों तक फैल रहे हैं, तो अपने KVK या कृषि अधिकारी से संपर्क करें। वे बताएँगे कि फफूंदनाशक की ज़रूरत है या नहीं, कौन-सा मान्य है और सही मात्रा कितनी है।",
+   "mr": "ठिपके वरच्या पानांवर किंवा अनेक रोपांवर पसरत असतील, तर तुमच्या KVK किंवा कृषी अधिकाऱ्यांशी संपर्क करा. बुरशीनाशकाची गरज आहे का, कोणते मान्यताप्राप्त आहे आणि योग्य मात्रा किती, हे ते सांगतील."},
+  {"en": "Spray only on their advice, in dry weather. If rain is expected in the next 2 days, wait.",
+   "hi": "सिर्फ उनकी सलाह पर और सूखे मौसम में ही छिड़काव करें। अगर अगले 2 दिनों में बारिश की संभावना है, तो रुकें।",
+   "mr": "फक्त त्यांच्या सल्ल्यानेच आणि कोरड्या हवामानातच फवारणी करा. पुढील 2 दिवसांत पावसाची शक्यता असेल, तर थांबा.",
+   "weather_link": true},
+  {"en": "Next season: use certified, treated seed, choose a disease-resistant variety and rotate with a different crop.",
+   "hi": "अगले मौसम में: प्रमाणित और उपचारित बीज लें, रोग-रोधी किस्म चुनें और फसल बदल-बदलकर (फसल चक्र) बोएँ।",
+   "mr": "पुढच्या हंगामात: प्रमाणित व बीजप्रक्रिया केलेले बियाणे वापरा, रोगप्रतिकारक वाण निवडा आणि पिकांची फेरपालट करा."}
+ ],
+ "avoid": [
+  {"en": "Don't spray any chemical based only on a shopkeeper's guess or this photo.",
+   "hi": "सिर्फ दुकानदार के अंदाज़े या इस फोटो के आधार पर कोई भी दवा न छिड़कें।",
+   "mr": "फक्त दुकानदाराच्या अंदाजावर किंवा या फोटोवरून कोणतेही औषध फवारू नका."},
+  {"en": "Don't spray before rain; it will wash away.",
+   "hi": "बारिश से पहले छिड़काव न करें; दवा बह जाएगी।",
+   "mr": "पावसाआधी फवारणी करू नका; औषध वाहून जाईल."},
+  {"en": "Don't leave infected crop leftovers in the field after harvest.",
+   "hi": "कटाई के बाद रोगी फसल के अवशेष खेत में न छोड़ें।",
+   "mr": "काढणीनंतर रोगट पिकाचे अवशेष शेतात ठेवू नका."},
+  {"en": "When spraying, always wear gloves and a mask, and keep chemicals away from children and animals.",
+   "hi": "छिड़काव करते समय हमेशा दस्ताने और मास्क पहनें, और दवाओं को बच्चों व जानवरों से दूर रखें।",
+   "mr": "फवारणी करताना नेहमी हातमोजे आणि मास्क घाला, आणि औषधे मुलांपासून व जनावरांपासून दूर ठेवा."}
+ ],
+ "contacts": ["kvk", "kisan_call_centre", "taluka_agri_officer", "pmfby"],
+ "diary_note": {
+  "en": "Leaf spots noticed – photo checked",
+  "hi": "पत्तों पर धब्बे दिखे – फोटो जाँची",
+  "mr": "पानांवर ठिपके दिसले – फोटो तपासला"
+ }
+}

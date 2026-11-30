@@ -12,6 +12,8 @@ import Crops from "@/pages/Crops";
 import Dashboard from "@/pages/Dashboard";
 import LastSeason from "@/pages/LastSeason";
 import Learn from "@/pages/Learn";
+import CheckCrop from "@/pages/CheckCrop";
+import DiagnosisResult from "@/pages/DiagnosisResult";
 import ComingSoon from "@/pages/ComingSoon";
 import { Loader } from "@/components/Loader";
 
@@ -47,6 +49,8 @@ function App() {
             <Route path="/dashboard" element={<Guard allow={["dashboard"]}><Dashboard /></Guard>} />
             <Route path="/last-season" element={<Guard allow={["dashboard"]}><LastSeason /></Guard>} />
             <Route path="/learn" element={<Guard allow={["dashboard"]}><Learn /></Guard>} />
+            <Route path="/check" element={<Guard allow={["dashboard"]}><CheckCrop /></Guard>} />
+            <Route path="/check/:id" element={<Guard allow={["dashboard"]}><DiagnosisResult /></Guard>} />
             <Route path="/coming-soon" element={<Guard allow={["outside"]}><ComingSoon /></Guard>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

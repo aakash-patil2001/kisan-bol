@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { BookOpen, CalendarDays, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { BookOpen, CalendarDays, Camera, CheckCircle2 } from "lucide-react";
 import { Composer } from "@/components/Composer";
 import { ListenButton } from "@/components/ListenButton";
 import { useApp } from "@/context/AppContext";
@@ -104,7 +105,13 @@ export const DiaryCard = ({ entries, onAdded }) => {
         <BookOpen className="absolute right-5 top-5 w-24 h-24 text-white/5" />
         <p className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--kb-wheat)]"><BookOpen className="w-4 h-4" /> {t("diaryTitle")}</p>
         <h2 className="mt-2 font-display text-3xl sm:text-4xl leading-snug">{t("diaryPrompt")}</h2>
-        <div className="mt-3"><ListenButton text={t("diaryPrompt")} dark testid="tts-listen-diary-prompt" /></div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <ListenButton text={t("diaryPrompt")} dark testid="tts-listen-diary-prompt" />
+          <Link to="/check" data-testid="diary-check-crop-button"
+            className="kb-press inline-flex items-center gap-2 rounded-full bg-[var(--kb-wheat)] text-[var(--kb-forest)] px-3.5 py-1.5 text-sm font-semibold min-h-[38px]">
+            <Camera className="w-4 h-4" /> {t("dgCta")}
+          </Link>
+        </div>
         <div className="mt-5">
           <Composer onSubmit={submit} busy={busy} testid="diary" placeholder={t("diaryPh")} dark rows={2} />
         </div>
